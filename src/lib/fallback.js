@@ -31,10 +31,11 @@ export function buildFallbackSummary(report, { name = '' } = {}) {
   const byAxis = [...radar].sort((a, b) => b.value - a.value);
   const top = byAxis[0];
   const bottom = byAxis[byAxis.length - 1];
+  const example = facts.lines.find(line => line.evidence)?.evidence ?? '';
   const p1 =
-    `${call}你的称号是「${facts.title}」。` +
-    `与模拟基准人群相比，你在「${top.axis}」上超过了 ${top.value}% 的记录，` +
-    `而「${bottom.axis}」处在 ${bottom.value}% 的位置。这反映的是这套选择在规则中的相对倾向。`;
+    `${call}${example}这次的校园称号是「${facts.title}」。` +
+    `对照模拟基准，「${top.axis}」位于第 ${top.value} 百分位，「${bottom.axis}」位于第 ${bottom.value} 百分位。` +
+    '遇到同分时取中间位置。';
 
   // ── 2. 时间分配 ──
   const byTime = [...timeSplit].sort((a, b) => b.value - a.value);
@@ -49,10 +50,10 @@ export function buildFallbackSummary(report, { name = '' } = {}) {
   const high = byMood[0];
   const low = byMood[byMood.length - 1];
   const swing = high.value - low.value;
-  const shape = swing >= 24 ? '起落挺大' : swing >= 14 ? '有起有伏' : '一直比较平';
+  const shape = swing >= 24 ? '起伏较大' : swing >= 14 ? '有些起伏' : '比较平缓';
   const p3 =
-    `在这条规则生成的四年叙事曲线中，起伏${shape}：${high.stage}较高（${high.value}），${low.stage}较低（${low.value}），不代表实际心情或未来预测。` +
-    `${low.stage}那句是这么写的 ——「${low.note}」`;
+    `这条规则生成的四年曲线${shape}。${high.stage}较高（${high.value}），${low.stage}较低（${low.value}），不代表实际心情或未来预测。` +
+    `如果让你来写，${low.stage}最想留下哪一幕？`;
 
   // ── 4. 关键词收尾 ──
   const keyword = pickKeyword(p);

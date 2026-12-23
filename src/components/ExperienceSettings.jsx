@@ -1,4 +1,4 @@
-import {createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
+import {Activity,createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {AMBIENT_TRACKS,AMBIENT_VOLUME,MUSIC_SCENES,musicScene,sceneTrackIndices,nextSceneTrackIndex,sceneTrackIndex,motionAllowed,nextTrackIndex,playbackVolume} from '../lib/ambience.js';
 import CampusCompanion from './CampusCompanion.jsx';
 import StoryAtmosphere from './StoryAtmosphere.jsx';
@@ -9,6 +9,7 @@ export default function ExperienceSettings({children,companion=true}){
   const [paused,setPaused]=useState(false),[hidden,setHidden]=useState(false),[reduced,setReduced]=useState(true),[compact,setCompact]=useState(false);
   const [audioState,setAudioState]=useState('off'),[volume,setVolume]=useState(AMBIENT_VOLUME),[trackIndex,setTrackIndex]=useState(()=>sceneTrackIndex('entry')),[mode,setMode]=useState('cycle'),[showMusic,setShowMusic]=useState(false),[notice,setNotice]=useState(null);
   const [stage,setMusicScene]=useState('entry'),[followScene,setFollowScene]=useState(true);
+  const [petDock,setPetDock]=useState(null);
   const [companionEgg,setCompanionEgg]=useState(null);
   useEffect(()=>{setNotice(null);},[stage]);
   const [storyCue,setStoryCue]=useState(null);
@@ -48,7 +49,7 @@ export default function ExperienceSettings({children,companion=true}){
   },[effectiveScene,followScene,trackIndex,choose]);
   function manualChoose(index){setFollowScene(false);choose(index);}
   function ended(){if(intent.current)choose(followScene?nextSceneTrackIndex(trackIndex,effectiveScene):nextTrackIndex(trackIndex,mode),true);}
-  return <ExperienceContext.Provider value={{moving,notify,setMusicScene,setCompanionEgg,setStoryCue}}><div className="field-edition">
+  return <ExperienceContext.Provider value={{moving,notify,notice,setPetDock,setMusicScene,setCompanionEgg,setStoryCue}}><div className="field-edition">
     <div className="experience-strip" aria-label="氛围设置"><span className="experience-sign"><i aria-hidden="true"/> CAMPUS FIELD NOTES <b>校园行迹</b></span><div className="experience-switches">
       <button type="button" onClick={()=>setPaused(v=>!v)} disabled={reduced||compact} aria-pressed={paused} title={reduced?'系统已选择减少动态效果':compact?'小屏幕自动使用静态背景':'暂停背景与同行小人的持续动作'}>{reduced?'背景：系统静态':compact?'背景：省电静态':paused?'背景：已暂停':'背景：微动态'}</button>
       <button type="button" onClick={()=>intent.current?stop():begin(trackIndex)} aria-pressed={audioState==='playing'}>{audioState==='loading'?'音乐：点击取消':audioState==='playing'?'音乐：已开启':audioState==='error'?'音乐：重试':audioState==='paused'?'音乐：继续':'音乐：开启'}</button>
@@ -63,7 +64,9 @@ export default function ExperienceSettings({children,companion=true}){
     </div><details className="music-credits"><summary>全部配乐署名与授权</summary><ul>{AMBIENT_TRACKS.map(song=><li key={song.id}>{song.title} — {song.attribution||song.artist}<a href={song.source} target="_blank" rel="noreferrer">作品页</a><a href={song.licenseUrl} target="_blank" rel="noreferrer">{song.license}</a></li>)}</ul><p>本地播放文件经过MP3重新编码，保留完整录音、原速度与声道。作者保留各自权利；音乐许可独立于本项目代码。</p></details></section>}
     <audio ref={audio} preload="none" loop={followScene?scenePool.length===1:mode==='single'} onEnded={ended} onError={()=>{generation.current++;intent.current=false;setAudioState('error');}}/>
     <p className="sr-only" role="status">{audioState==='error'?'背景音乐暂时未能播放，请点击重试。':audioState==='paused'?'背景音乐已暂停，点击音乐继续。':audioState==='playing'?`正在播放${track.title}`:''}</p>
-    {companion&&<CampusCompanion mode={stage} moving={moving} notice={notice} eggData={companionEgg}/>}
+    {companion && <Activity mode={stage === 'entry' ? 'visible' : 'hidden'}>
+      <CampusCompanion dock={petDock} mode={stage} moving={moving} notice={stage==='entry'?notice:null} eggData={companionEgg}/>
+    </Activity>}
     <StoryAtmosphere cue={cue} moving={moving}/>
     {children}
   </div></ExperienceContext.Provider>;

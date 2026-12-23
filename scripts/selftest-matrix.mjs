@@ -456,7 +456,8 @@ const fullTexts = fbs.map((f) => [...f.paragraphs, f.closing].join(''));
 check('降级文案三段都有内容', fbs.every((f) => f.paragraphs.length === 3 && f.paragraphs.every((p) => p.length >= 40)));
 check('降级文案结尾句与关键词一致', fbs.every((f) => f.closing === buildClosing(f.keyword)));
 check('降级文案没有 undefined / NaN / 空值', fullTexts.every((t) => !/undefined|NaN|\bnull\b/.test(t)));
-check('降级文案能读出百分比数字', fbs.every((f) => /\d+%/.test(f.paragraphs[0]) && /\d+%/.test(f.paragraphs[1])));
+check('降级文案区分相对位置和时间占比', fbs.every((f) =>
+  /第 \d+ 百分位/.test(f.paragraphs[0]) && !/\d+%/.test(f.paragraphs[0]) && /\d+%/.test(f.paragraphs[1])));
 
 // 个性化下限：这两条是「降级不等于糊弄」的量化底线。
 // 取值故意定得低（200 种写法 / 5000 人 = 平均每种 25 人），因为要守的是"不塌缩成一段话"，

@@ -105,3 +105,29 @@
  .circle-workspace .circle-issued .circle-actions>button { width:100%; font-size:13px; }
  .circle-workspace .circle-storage-note { font-size:12px; }
 }
+
+/* The report itself can be complete while sharing is still pending. */
+.archive .archive-head .report-circle-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 13px;
+  margin: 12px 0 16px;
+  border-radius: 10px;
+  border: 1px solid #e2cda4;
+  background: #fffaeb;
+  color: #6f481a;
+  line-height: 1.45;
+}
+.archive .report-circle-progress > div { flex: 1 1 110px; min-width: 0; overflow-wrap: anywhere; }
+.archive .report-circle-progress strong { display: block; font-size: 15px; }
+.archive .report-circle-progress > div span { font-size: 13px; }
+.archive .archive-head .report-circle-progress.is-delivered { color: #205640; background: #eaf6ee; border-color: #b4d3bf; }
+.archive .report-circle-progress .report-submit-shortcut {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 9px 13px; gap: 6px; border-radius: 8px;
+  background: #205944; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.archive .report-circle-progress .report-submit-shortcut:hover { background: #143d31; }
+.archive .report-circle-progress .report-submit-shortcut:focus-visible { outline: 3px solid #a56616; outline-offset: 3px; }

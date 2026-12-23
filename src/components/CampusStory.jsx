@@ -1,3 +1,5 @@
+import { RouteVisit } from './CampusMemory.jsx';
+import { storyRoute } from '../lib/campusVisits.js';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {STORY_EVENT,newStory,readStory,storyView,chooseStory,continueStory,saveStory,endingText,storyEpisode,storyReflection,readActiveEpisode,saveActiveEpisode} from '../lib/campusStory.js';
 import StoryShelf,{storyStorage,nextEpisode} from './StoryShelf.jsx';
@@ -10,9 +12,17 @@ function RouteMap({view}){
   return <div className="story-route-map" aria-label="这次走过的地点"><span>这一晚的路线</span><ol>{places.map((place,i)=><li key={place}><i aria-hidden="true">{i+1}</i>{place}</li>)}</ol></div>;
 }
 export default function CampusStory({scope='guest',onBack,onGoQuiz,onStartDay,initialEpisode}){
+  const runRef=useRef(null);
   const [episodeId,setEpisodeId]=useState(()=>storyEpisode(initialEpisode||readActiveEpisode(storyStorage(),scope)).id);
   useEffect(()=>{saveActiveEpisode(storyStorage(),scope,episodeId);},[scope,episodeId]);
-  return <div className="story-library"><header className="story-library-header"><span>CAMPUS / 四个地方，四件正在发生的事</span><h1>今天，接下哪一段？</h1><p>找线索、修旧物、做一期广播，或者救一场电影。每段都有自己的进度，换剧场也不会丢。</p></header><StoryShelf scope={scope} selected={episodeId} onSelect={setEpisodeId}/><StoryRun key={`${scope}:${episodeId}`} {...{scope,onBack,onGoQuiz,onStartDay,episodeId}} onSelect={setEpisodeId}/></div>;
+  const [picked,setPicked]=useState(Boolean(initialEpisode));
+  function selectEpisode(id){setPicked(true);setEpisodeId(id);}
+  useEffect(()=>{
+    if(!picked)return;
+    const frame=requestAnimationFrame(()=>runRef.current?.scrollIntoView?.({block:'start',behavior:'instant'}));
+    return ()=>cancelAnimationFrame(frame);
+  },[episodeId,picked]);
+  return <div className="story-library"><header className="story-library-header"><span>CAMPUS / 四个地方，四件正在发生的事</span><h1>今天，接下哪一段？</h1><p>找线索、修旧物、做一期广播，或者救一场电影。每段都有自己的进度，换剧场也不会丢。</p></header><StoryShelf scope={scope} selected={episodeId} onSelect={selectEpisode}/><div ref={runRef} className="active-story"><StoryRun key={`${scope}:${episodeId}`} {...{scope,onBack,onGoQuiz,onStartDay,episodeId}} onSelect={selectEpisode}/></div></div>;
 }
 function StoryRun({scope,onBack,onGoQuiz,onStartDay,episodeId,onSelect}){
   const episode=storyEpisode(episodeId),CHAPTERS=episode.chapters,STORY_ENDINGS=episode.endings;
@@ -36,7 +46,7 @@ function StoryRun({scope,onBack,onGoQuiz,onStartDay,episodeId,onSelect}){
       :view.pending?<article className="story-consequence"><span className="story-eyebrow">你刚刚选择了 / {view.last.place}</span><h2 ref={heading} tabIndex={-1}>{view.last.choice.label}</h2><p>{view.last.choice.reply}</p>{view.last.choice.flags.some(flag=>!flag.includes(':'))&&<p className="story-new-item">这次找到的帮手，已放入右侧行囊。</p>}<button type="button" className="story-primary" onClick={()=>commit(continueStory(progress))}>继续 · {view.node.chapter} →</button><button type="button" className="story-text-button" onClick={onBack}>这一幕先存着，回主页</button></article>
       :<article className="story-scene"><div className="story-scene-meta"><span>{view.node.place}</span><span>{view.node.time} / 剧情时间</span></div><h2 ref={heading} tabIndex={-1}>{view.node.chapter}</h2><p className="story-prose">{view.node.text}</p><blockquote><span>{view.node.speaker}</span><p>{view.node.dialogue}</p></blockquote><div className="story-choices" aria-label="现在采取的行动">{view.choices.map(choice=><button key={choice.id} type="button" disabled={!choice.available} onClick={()=>choose(choice.id)} data-choice={choice.id}><span className="story-choice-title">{choice.label}<i aria-hidden="true">{choice.available?'↗':'—'}</i></span><span>{choice.available?choice.hint:choice.locked}</span>{!choice.available&&<small>这次还没准备好 · 换条开场路线可以遇到</small>}</button>)}</div></article>}
       {error&&<p role="alert">{error}</p>}
-    </div><aside className="story-sidebar"><RouteMap view={view}/><section className="story-inventory" aria-label="今晚找到的帮手"><h3>今晚的行囊</h3>{view.items.length?<ul>{view.items.map(item=><li key={item}><span aria-hidden="true">＋</span>{item}</li>)}</ul>:<p>还空着。你接下来找到的东西，会让一些新方案变得可行。</p>}</section><section className="story-collection" aria-label="已发现的结局"><h3>收尾手册 <span>{progress.endings.length} / {STORY_ENDINGS.length}</span></h3><ul>{STORY_ENDINGS.map(ending=><li key={ending.id} className={progress.endings.includes(ending.id)?'is-found':''}><b aria-hidden="true">{progress.endings.includes(ending.id)?ending.mark:'?'}</b><span>{progress.endings.includes(ending.id)?ending.title:'还没走到的收尾'}<small>{progress.endings.includes(ending.id)?ending.line:'换个开场，可能就有新的机会。'}</small></span></li>)}</ul></section>
+    </div><aside className="story-sidebar"><RouteMap view={view}/>{view.ending && <RouteVisit route={storyRoute(view.steps)} origin="故事取景 · 校园示意" back="回到小剧场" compact />}<section className="story-inventory" aria-label="今晚找到的帮手"><h3>今晚的行囊</h3>{view.items.length?<ul>{view.items.map(item=><li key={item}><span aria-hidden="true">＋</span>{item}</li>)}</ul>:<p>还空着。你接下来找到的东西，会让一些新方案变得可行。</p>}</section><section className="story-collection" aria-label="已发现的结局"><h3>收尾手册 <span>{progress.endings.length} / {STORY_ENDINGS.length}</span></h3><ul>{STORY_ENDINGS.map(ending=><li key={ending.id} className={progress.endings.includes(ending.id)?'is-found':''}><b aria-hidden="true">{progress.endings.includes(ending.id)?ending.mark:'?'}</b><span>{progress.endings.includes(ending.id)?ending.title:'还没走到的收尾'}<small>{progress.endings.includes(ending.id)?ending.line:'换个开场，可能就有新的机会。'}</small></span></li>)}</ul></section>
       {!view.ending&&progress.history.length>0&&<div className="story-restart">{restarting?<><p>重新开场会清掉这一次的路线，已发现的结局保留。</p><button type="button" onClick={restart}>确认重新开场</button><button type="button" onClick={()=>setRestarting(false)}>继续当前故事</button></>:<button type="button" className="story-text-button" onClick={()=>setRestarting(true)}>重新开场…</button>}</div>}
     </aside></div>
   </section>;

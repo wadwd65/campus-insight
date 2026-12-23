@@ -24,10 +24,12 @@ import { downloadText } from '../lib/exportProfile.js';
 import { buildCohortExport } from '../lib/cohortSummary.js';
 import AnswerLens from './AnswerLens.jsx';
 import { THRESHOLDS } from '../lib/thresholds.js';
+import AstrolabeObservatory from './AstrolabeObservatory.jsx';
 import './cohort-reading.css';
 
 export default function CohortPage({ records, baseline, ownAnswers, onGoQuiz, onOpenReport, onRestart, onUpload, source = 'csv' }) {
   const [downloaded, setDownloaded] = useState(false);
+  const [observatoryOpen, setObservatoryOpen] = useState(false);
   const cohort = useMemo(
     () => buildCohort(records, baseline, ownAnswers),
     [records, baseline, ownAnswers],
@@ -55,10 +57,20 @@ export default function CohortPage({ records, baseline, ownAnswers, onGoQuiz, on
 
   return (
     <div className="cohort-page data-surface max-w-3xl mx-auto">
+      {observatoryOpen && canSummarize && (
+        <AstrolabeObservatory
+          mode="cohort"
+          title="群体分布 · 班级星盘观测台"
+          subtitle={`${cohort.size} 份答卷 · ${sourceLabel}`}
+          cohort={cohort}
+          headline={headline}
+          onClose={() => setObservatoryOpen(false)}
+        />
+      )}
       {/* 状态行 —— 与报告页的 `REPORT // GENERATED` 同句式，让"这是另一份档案"一眼成立 */}
       <div className="flex items-baseline justify-between gap-3 mb-6">
         <MonoTag>COHORT // COMPUTED</MonoTag>
-        <MonoTag>{cohort.size} 人 · 5 维</MonoTag>
+        <MonoTag>{cohort.size} 份 · {canSummarize ? '5 维' : '逐题人数'}</MonoTag>
       </div>
 
       <div className="cohort-overview mb-10">
@@ -71,7 +83,7 @@ export default function CohortPage({ records, baseline, ownAnswers, onGoQuiz, on
         <div className={`cohort-reading-scope ${source === 'sample' ? 'is-sample' : ''}`} role="note" aria-label="数据来源与统计范围">
           <strong>{sourceLabel}</strong>
           <p>{scopeNote}</p>
-          <p className="cohort-reading-purpose">先看十题的选择人数，再看规则计算的生活倾向。活动安排前，仍需向同学确认意愿。</p>
+          <p className="cohort-reading-purpose">{canSummarize ? '先看十题的选择人数，再看规则计算的生活倾向。' : '本次只展示每题的选择人数和占比。'}活动安排前，仍需向同学确认意愿。</p>
         </div>
         {headline && (
           <p
@@ -111,12 +123,12 @@ export default function CohortPage({ records, baseline, ownAnswers, onGoQuiz, on
             </>}
         </div>
         {!canSummarize && <div className="cohort-small-sample" role="status"><strong>答卷还比较少，先看具体选择</strong><p>目前 {cohort.size} 份有效答卷，少于 {THRESHOLDS.minRecordsForCohort} 份。暂不展示群体画像、类型结论和 AI 解读；你仍能查看、导出下面的十题人数统计。</p><p>{source === 'circle' ? '可以先返回圈子继续邀请成员，收到更多答卷后再查看汇总。' : '可以补充更多答卷后重新导入。'}</p></div>}
-        <div className="cohort-toolbar">{canSummarize && <button type="button" onClick={downloadSummary}>下载统计摘要 ↓</button>}{onUpload && <button type="button" onClick={onUpload}>{source === 'circle' ? '返回圈子 →' : source === 'sample' ? '试试导入自己的数据 →' : '换一份 CSV →'}</button>}<span role="status">{downloaded ? '已生成含数据来源与统计范围的摘要，请在下载中查看。' : canSummarize ? '统计摘要仅含群体数据，不包含个人作答。' : '下方可导出逐题统计，不包含个人作答记录。'}</span></div>
+        <div className="cohort-toolbar">{canSummarize && <button type="button" className="astro-obs-trigger" onClick={() => setObservatoryOpen(true)}><i aria-hidden="true" /> 班级星盘观测台 ↗</button>}{canSummarize && <button type="button" onClick={downloadSummary}>下载统计摘要 ↓</button>}{onUpload && <button type="button" onClick={onUpload}>{source === 'circle' ? '返回圈子 →' : source === 'sample' ? '试试导入自己的数据 →' : '换一份 CSV →'}</button>}<span role="status">{downloaded ? '已生成含数据来源与统计范围的摘要，请在下载中查看。' : canSummarize ? '统计摘要仅含群体数据，不包含个人作答。' : '下方可导出逐题统计，不包含个人作答记录。'}</span></div>
       </div>
 
       <div className="space-y-12">
-        <Section n={2} title={source === 'sample' ? '看看示例答卷怎样选择' : '回到大家真实的选择'} hint={source === 'circle' ? '逐题查看本圈已提交答卷的人数与占比；每人使用最新一份，不包含未提交者。' : source === 'sample' ? '直接统计合成答卷的选项人数，不经过属性映射；示例不代表真实调查。' : '逐题查看当前文件中的作答人数与占比，不经过属性映射。示例文件中的作答仍为模拟数据。'}>
-          <AnswerLens records={records} sourceLabel={source === 'circle' ? '本圈已提交答卷' : source === 'sample' ? '合成示例答卷' : '当前文件'} />
+        <Section n={2} title={source === 'sample' ? '看看示例答卷怎样选择' : source === 'circle' ? '看看已提交的成员怎样选择' : '逐题查看文件中的选择'} hint={source === 'circle' ? '逐题查看本圈已提交答卷的人数与占比；每人使用最新一份，不包含未提交者。' : source === 'sample' ? '直接统计合成答卷的选项人数，不经过属性映射；示例不代表真实调查。' : '逐题查看当前文件中的作答人数与占比，不经过属性映射。示例文件中的作答仍为模拟数据。'}>
+          <AnswerLens records={records} sourceLabel={sourceLabel} scopeNote={scopeNote} />
         </Section>
 
         {canSummarize && <>

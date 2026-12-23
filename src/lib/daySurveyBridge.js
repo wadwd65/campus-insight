@@ -66,6 +66,14 @@ export function buildDaySurveyBridge(value) {
   return {context,links,suggestions,decisions:view.steps.length,suggestedCount:Object.keys(suggestions).length};
 }
 
+export function dayAnswerStatus(bridge, answers={}) {
+  const missing = QUESTIONS.filter(q => !isKnownOption(q.field,answers?.[q.field]));
+  const pending = missing.filter(q => bridge.suggestions[q.field]).length;
+  const existing = QUESTIONS.length - missing.length;
+  if (!missing.length) return `你已经答完十题。这次有 ${bridge.suggestedCount} 条地图建议，保留原答或改选都可以。`;
+  return [existing ? `保留你已答的 ${existing} 题` : '', pending ? `有 ${pending} 题建议可核对` : '', missing.length>pending ? `还需自己填写 ${missing.length-pending} 题` : ''].filter(Boolean).join('，')+'。只有你确认的回答会写进档案。';
+}
+
 export function daySurveyLink(value, questionId) {
   return buildDaySurveyBridge(value)?.links.find(link=>link.id===questionId)??null;
 }

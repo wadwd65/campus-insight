@@ -4,13 +4,20 @@ import { QUESTIONS } from '../lib/surveySchema.js';
 import { saveSurveyDraft } from '../lib/surveyDraft.js';
 
 /** Personal and circle questionnaires share the same explicit submission step. */
-export default function ReportCircleSubmission({ account, context, answers, onBack }) {
+export default function ReportCircleSubmission({ account, context, answers, onBack, onStatusChange }) {
   const owner = useRef(account.user.id);
   const [circles, setCircles] = useState(context ? [context] : []);
   const [selected, setSelected] = useState(context?.id || '');
   const [status, setStatus] = useState(context ? 'ready' : 'loading');
   const [error, setError] = useState(''), [attempt, setAttempt] = useState(0);
-  const [destination, setDestination] = useState(null);
+  const [destination, setDestination] = useState(context);
+  // Also persist any edits applied from the report before "稍后提交".
+  // The personal route still chooses the destination explicitly in confirm().
+  useEffect(() => {
+    if (context?.id && context.userId === account.user?.id) {
+      saveSurveyDraft(QUESTIONS.length - 1, answers, undefined, `${context.userId}:${context.id}`);
+    }
+  }, [account.user?.id, context?.id, context?.userId, answers]);
   const [name, setName] = useState(''), [creating, setCreating] = useState(false);
   const active = useRef(true), createLock = useRef(false);
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
@@ -46,7 +53,7 @@ export default function ReportCircleSubmission({ account, context, answers, onBa
   if (account.user?.id !== owner.current) return null;
   const circle = circles.find(item => item.id === selected);
   return <section className="circle-workspace report-circle-submit" aria-label="将我的档案提交到圈子">
-    {destination ? <CircleSubmission key={destination.id} account={account} context={destination} answers={answers} onBack={onBack} /> : <>
+    {destination ? <CircleSubmission key={destination.id} account={account} context={destination} answers={answers} onBack={onBack} onStatusChange={onStatusChange} /> : <>
       <h2>档案已生成，现在可以提交到圈子</h2>
       <p>管理员也可以提交自己的答卷。直接使用刚才的十题答案，不用重新填写。</p>
       {status === 'loading' ? <p role="status">正在查找你创建或加入的圈子…</p> : status === 'error' ? <><p className="circle-error" role="alert">{error}</p><button onClick={() => setAttempt(value => value + 1)}>重新查找圈子</button></> : circles.length ? <>

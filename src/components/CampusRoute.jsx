@@ -1,3 +1,5 @@
+import { RouteVisit } from './CampusMemory.jsx';
+import { visitRoute } from '../lib/campusVisits.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ZONES } from '../data/mapPlaces.js';
 import { nextDelta } from '../lib/mapEngine.js';
@@ -69,6 +71,7 @@ export default function CampusRoute({ model, onPick, busy, trail, slotsPerDay })
         </div>
       </aside>
     </div>
+    {journey.visits.length>0 && <RouteVisit route={visitRoute(journey.visits.map(v=>v.id))} origin="刚到的地方 · 不消耗时段" back="回到行动账本" compact />}
     <div className="campus-journey-card">
       <div><span className="campus-preview-kicker">今日路线纪念</span><h2>{journey.title}</h2><p>{journey.visits.length ? journey.visits.map((visit)=>visit.name).join(' → ') : '还没有出发，先找一个想去的地方。'}</p></div>
       <div className="campus-zone-stamps" aria-label="已到访的校园区域">{ZONES.map((zone) => <span key={zone.key} className={journey.zones.includes(zone.key)?'is-collected':''}>{journey.zones.includes(zone.key)?'✓ ':''}{zone.label.split(' · ')[1]}</span>)}</div>

@@ -1,0 +1,78 @@
+.report-weave-showcase .memory-postcard{min-width:0}
+.memory-postcard button{width:100%;text-align:left;background:#fffdf5;color:#173f3c;padding:9px;border:1px solid #e1d8bc;border-radius:5px;box-shadow:0 7px 18px #283c3512;cursor:pointer;display:block}
+.memory-photo{display:block;position:relative;overflow:hidden;aspect-ratio:2.15;background:#d8e6dc}
+.memory-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.memory-place{position:absolute;bottom:10px;left:12px;font-size:12px;padding:4px 10px;background:#102e2ae0;border:1px solid #fff4;border-radius:3px;color:white;letter-spacing:.08em}
+.memory-caption{display:grid;gap:8px;padding:15px 13px 5px;font-size:14px;line-height:1.65}
+.memory-caption strong,.campus-visit figcaption strong{font:700 24px/1.35 'STSong','SimSun',serif;color:#15443e}
+.memory-quote{font-size:13px;color:#7a5632}
+.memory-link{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #cfc8b2;margin-top:4px;padding-top:8px;font-weight:700;color:#166655}
+.memory-link span:last-child{font-size:22px;line-height:1}
+.memory-postcard button:focus-visible,.campus-visit button:focus-visible{outline:3px solid #cf852d;outline-offset:3px}
+.memory-postcard button:hover{border-color:#99793a}
+@media(prefers-reduced-motion:no-preference){
+  .memory-photo img{transition:transform .58s ease-out}
+  .memory-postcard button:hover img{transform:scale(1.035)}
+}
+.campus-visit[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);margin:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#f7f5eb;color:#174339}
+.campus-visit::backdrop{background:#183b37}
+.campus-visit header{display:flex;align-items:center;gap:18px;padding:10px 18px;background:#153f38;color:#fffdf1}
+.campus-visit button{padding:10px 15px;border:1px solid #fff7;border-radius:6px;color:#fff;background:#ffffff0d;cursor:pointer;font-weight:600;font-size:14px}
+.campus-visit button:hover{background:#ffffff20}
+.campus-visit header small{margin-left:auto;color:#d3ebdb}
+.campus-visit iframe{width:100%;height:100%;border:0}
+.campus-visit figure{align-self:center;justify-self:center;width:min(94vw,760px);margin:0;padding:10px;overflow:auto;max-height:100%;border:1px solid #ded9ca;box-shadow:0 12px 36px #16403013;background:#fffdf5}
+.campus-visit img{width:100%;display:block}
+.campus-visit figcaption{padding:19px 10px 14px;line-height:1.65}
+.campus-visit figcaption p{margin:10px 0 18px}
+.campus-visit figcaption small{color:#517165}
+@media(max-width:900px){.campus-visit header{gap:12px;padding:9px 10px}.campus-visit header small{display:none}.campus-visit header strong{font-size:14px}}
+@media(max-width:820px){.report-weave-showcase .memory-postcard{grid-row:1}.memory-photo{aspect-ratio:1.75}}
+@media(min-width:821px) and (max-width:1160px){.field-edition .report-weave-showcase{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:14px;padding:14px}}
+
+
+.memory-handheld{display:none}
+@media(max-width:760px), (max-width:1024px) and (pointer:coarse){
+  .memory-desktop{display:none}
+  .memory-handheld{display:inline}
+}
+
+/* Keep the print-like hero postcard. A single inset stop links an
+   existing route to the map without repeating a row of action buttons. */
+.campus-visit .visit-stage{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden;min-height:0;background:#f5f3e9}
+.campus-visit .visit-loading{position:absolute;inset:0;display:grid;place-items:center;background:#122f2c;pointer-events:none}
+.campus-visit .visit-loading img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52}
+.visit-loading span{position:relative;background:#153e37ed;color:white;padding:11px 18px;border-radius:4px;font-size:15px}
+.campus-visit figcaption button{display:block;color:#fff;background:#1b5b50;margin-top:10px}
+.campus-visit figcaption button:hover{background:#163f37}
+.visit-switch{display:flex;align-items:center;gap:12px;min-width:0}
+.visit-switch span{font-size:13px;color:#efdba7;white-space:nowrap}
+.visit-switch select{background:#254d46;color:#fffdf3;border:1px solid #fff6;border-radius:5px;padding:9px 12px;max-width:100%;min-width:0;font:inherit;font-size:14px;cursor:pointer}
+.visit-switch select:focus-visible{outline:2px solid #efc56d;outline-offset:2px}
+button.route-visit{display:flex;align-items:center;gap:16px;max-width:100%;width:100%;margin:12px auto 17px;padding:9px 16px 9px 9px;cursor:pointer;background:#fffdf7;border:1px solid #c8cdc0;border-radius:6px;color:#17403c;text-align:left;box-shadow:0 3px 10px #173e3210;line-height:1.45}
+button.route-visit:is(:hover,:focus-visible){border-color:#8b774c;background:#fff9e7;outline:2px solid #c5965644}
+.route-visit img{width:clamp(88px,24%,136px);height:79px;object-fit:cover;border-radius:3px;flex:none}
+.route-visit-copy{min-width:0;flex:1;display:grid;gap:4px}
+button.route-visit .route-visit-copy small{display:block;color:#836232;font:500 12px/1.55 "Microsoft YaHei",sans-serif;letter-spacing:.01em}
+button.route-visit .route-visit-copy strong{color:#153e36;font:600 20px/1.4 STSong,"Songti SC",serif;letter-spacing:.04em}
+.route-visit-action{font:600 14px/1.5 "Microsoft YaHei",sans-serif;white-space:nowrap;color:#156453}
+.route-visit-action i{font:17px Georgia,serif}
+button.route-visit.is-compact{padding:10px 15px;border-left:3px solid #ad8442}
+.day-result .route-visit{max-width:100%;margin-top:-8px}
+.day-finale .route-visit,.story-sidebar .route-visit{gap:11px;flex-wrap:wrap;padding:9px}
+.story-sidebar button.route-visit strong{font-size:16px}
+.day-finale .route-visit img{width:80px;height:66px}
+@media(max-width:680px){
+  .campus-visit header{gap:8px}
+  .campus-visit header button{font-size:13px;white-space:nowrap;padding:10px 8px}
+  .visit-switch span{position:absolute;width:1px;height:1px;overflow:hidden}
+  .visit-switch select{font-size:13px;padding:9px 4px}
+  button.route-visit{gap:10px;padding:8px 10px}
+  .route-visit img{width:68px;height:63px}
+  button.route-visit .route-visit-copy strong{font-size:17px}
+  .route-visit-action{font-size:13px}
+  .route-visit-copy small{font-size:11px}
+}
+@media(max-width:365px){.day-finale .route-visit img{display:none}}
+
+

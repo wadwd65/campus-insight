@@ -29,57 +29,90 @@ export async function createReportCard(report, { id, closing }) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('此浏览器暂不支持生成图片，请使用文字版。');
   const font = (size, weight = 400) => { ctx.font = `${weight} ${size}px "Microsoft YaHei", "PingFang SC", sans-serif`; };
-  ctx.fillStyle = '#f5f2e7';
+  // Morning Mist-Celadon × Sunlit Warm Gold stationery poster canvas
+  const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, '#fffef9');
+  bg.addColorStop(0.55, '#f2faf6');
+  bg.addColorStop(1, '#e7f4ef');
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1350);
-  const sky = ctx.createLinearGradient(0, 0, 1080, 600);
-  sky.addColorStop(0, '#dae7dc'); sky.addColorStop(.7, '#eef0de'); sky.addColorStop(1, '#f5f2e7');
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, 1080, 570);
-  // Quiet architectural lines echo the site's archive identity without embedding assets.
-  ctx.strokeStyle = '#849d8a35'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.arc(940, 60, 340, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(940, 60, 290, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = '#356454'; font(24, 600); ctx.fillText('CAMPUS INSIGHT  /  你的大学平行宇宙', 80, 88);
-  ctx.fillStyle = '#718172'; font(18); ctx.fillText(id, 80, 125);
-  font(20); ctx.fillText('这一次，你的校园称号是', 80, 210);
-  ctx.fillStyle = '#234c3c';
-  font(report.facts.title.length > 10 ? 62 : 74, 700);
-  const afterTitle = wrap(ctx, report.facts.title, 80, 300, 920, 88);
-  ctx.fillStyle = '#546a5c'; font(27);
-  wrap(ctx, closing, 82, Math.max(404, afterTitle + 23), 890, 44);
-  ctx.strokeStyle = '#a8b6a2'; ctx.beginPath(); ctx.moveTo(80, 510); ctx.lineTo(1000, 510); ctx.stroke();
-  const center = [540, 739];
+  const sunGlow = ctx.createRadialGradient(210, 120, 10, 210, 120, 440);
+  sunGlow.addColorStop(0, 'rgba(246, 198, 108, 0.28)');
+  sunGlow.addColorStop(1, 'rgba(246, 198, 108, 0)');
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, 1080, 620);
+  // Crisp double architectural border
+  ctx.strokeStyle = 'rgba(42, 134, 130, 0.32)'; ctx.lineWidth = 2;
+  ctx.strokeRect(28, 28, 1024, 1294);
+  ctx.strokeStyle = 'rgba(216, 143, 42, 0.30)'; ctx.lineWidth = 1.2;
+  ctx.strokeRect(38, 38, 1004, 1274);
+  // Delicate concentric astrolabe arcs & tiny origami plane accent
+  ctx.strokeStyle = 'rgba(42, 134, 130, 0.16)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(940, 88, 310, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(940, 88, 250, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#9a6418'; font(22, 600); ctx.fillText('CAMPUS INSIGHT  ·  你的大学平行宇宙', 80, 96);
+  ctx.fillStyle = '#2c7676'; font(18, 600); ctx.fillText(id, 80, 132);
+  // Top-right circular stationery seal
+  ctx.save();
+  ctx.translate(936, 118);
+  ctx.fillStyle = 'rgba(255, 252, 242, 0.9)';
+  ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(216, 143, 42, 0.68)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(42, 134, 130, 0.42)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#1f6464'; font(14, 700); ctx.fillText('个人档案', 0, -4);
+  ctx.fillStyle = '#b67418'; font(12, 600); ctx.fillText('2000 基准', 0, 18);
+  ctx.restore();
+  ctx.fillStyle = '#257070'; font(20, 600); ctx.fillText('这一次，你的校园规则趣味称号是', 80, 212);
+  ctx.fillStyle = '#163d44';
+  font(report.facts.title.length > 10 ? 60 : 72, 700);
+  const afterTitle = wrap(ctx, report.facts.title, 80, 300, 900, 86);
+  ctx.fillStyle = '#395d62'; font(26);
+  wrap(ctx, closing, 82, Math.max(404, afterTitle + 22), 890, 44);
+  ctx.strokeStyle = 'rgba(42, 134, 130, 0.25)'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(80, 506); ctx.lineTo(1000, 506); ctx.stroke();
+  const center = [540, 738];
   const point = (i, ratio) => {
     const angle = -Math.PI / 2 + Math.PI * 2 * i / report.radar.length;
-    return [center[0] + Math.cos(angle) * 142 * ratio, center[1] + Math.sin(angle) * 142 * ratio];
+    return [center[0] + Math.cos(angle) * 144 * ratio, center[1] + Math.sin(angle) * 144 * ratio];
   };
   const polygon = (points) => { ctx.beginPath(); points.forEach(([x,y], i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y)); ctx.closePath(); };
   for (const ratio of [1, .75, .5, .25]) {
     polygon(report.radar.map((_, i) => point(i, ratio)));
-    ctx.strokeStyle = '#c5d1bf'; ctx.stroke();
+    ctx.strokeStyle = 'rgba(42, 134, 130, 0.22)'; ctx.lineWidth = 1.2; ctx.stroke();
   }
   report.radar.forEach((_, i) => { const [x,y] = point(i, 1); ctx.beginPath(); ctx.moveTo(...center); ctx.lineTo(x,y); ctx.stroke(); });
   polygon(report.radar.map((d, i) => point(i, d.value / 100)));
-  ctx.fillStyle = '#3f817647'; ctx.fill(); ctx.strokeStyle = '#2e7464'; ctx.lineWidth = 3; ctx.stroke();
+  const rGrad = ctx.createLinearGradient(390, 590, 690, 880);
+  rGrad.addColorStop(0, 'rgba(46, 145, 140, 0.34)');
+  rGrad.addColorStop(1, 'rgba(224, 152, 50, 0.28)');
+  ctx.fillStyle = rGrad; ctx.fill(); ctx.strokeStyle = '#237875'; ctx.lineWidth = 3.2; ctx.stroke();
   ctx.textAlign = 'center';
   report.radar.forEach((d, i) => {
     const [x, y] = point(i, 1.45);
-    ctx.fillStyle = '#566b5a'; font(22); ctx.fillText(d.axis, x, y);
-    ctx.fillStyle = '#235e4b'; font(28, 600); ctx.fillText(String(d.value), x, y + 34);
-    const [px,py] = point(i, d.value / 100); ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#3b6166'; font(22, 600); ctx.fillText(d.axis, x, y);
+    ctx.fillStyle = '#1b5b5d'; font(28, 700); ctx.fillText(String(d.value), x, y + 34);
+    const [px,py] = point(i, d.value / 100);
+    ctx.fillStyle = '#e09630'; ctx.beginPath(); ctx.arc(px,py,6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fffef9'; ctx.lineWidth = 2; ctx.stroke();
   });
-  ctx.fillStyle = '#6f7a68'; font(18); ctx.fillText('数值为模拟基准中的百分位，不代表能力分数', 540, 987);
+  ctx.fillStyle = '#5a787b'; font(18); ctx.fillText('数值为模拟基准中的百分位，不代表能力分数', 540, 984);
   const top = [...report.radar].sort((a,b) => b.value - a.value).slice(0,3);
   top.forEach((d, i) => {
     const x = 80 + i * 312;
-    ctx.fillStyle = '#e5e9da'; ctx.fillRect(x, 1022, 296, 106);
-    ctx.fillStyle = '#596e5c'; font(20); ctx.fillText(d.axis, x + 148, 1060);
-    ctx.fillStyle = '#285d4b'; font(26, 600); ctx.fillText(`第 ${d.value} 百分位`, x + 148, 1100);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, 1018, 296, 110);
+    ctx.strokeStyle = 'rgba(42, 134, 130, 0.24)'; ctx.lineWidth = 1.4; ctx.strokeRect(x, 1018, 296, 110);
+    ctx.fillStyle = i === 0 ? '#d88d26' : '#2c8a85'; ctx.fillRect(x, 1018, 296, 5);
+    ctx.fillStyle = '#486a6e'; font(20, 600); ctx.fillText(d.axis, x + 148, 1058);
+    ctx.fillStyle = '#195458'; font(27, 700); ctx.fillText(`第 ${d.value} 百分位`, x + 148, 1100);
   });
-  ctx.textAlign = 'left'; ctx.fillStyle = '#7b806e'; font(19);
-  ctx.fillText('基于 2000 条模拟基准记录 · 问卷与地图均按既定规则推算', 80, 1200);
-  ctx.fillText('用于校园生活探索，非心理评估、真实排名或未来预测。', 80, 1235);
-  ctx.strokeStyle = '#c8cfbc'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(80, 1270); ctx.lineTo(1000,1270); ctx.stroke();
-  ctx.fillStyle = '#3b6857'; font(18); ctx.fillText('每一种日常，都值得被看见。', 80, 1310);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#5b7679'; font(18);
+  ctx.fillText('基于 2000 条模拟基准记录 · 问卷与地图均按既定规则推算', 80, 1196);
+  ctx.fillText('用于校园生活探索，非心理评估、真实排名或未来预测。', 80, 1230);
+  ctx.strokeStyle = 'rgba(216, 143, 42, 0.30)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(80, 1266); ctx.lineTo(1000,1266); ctx.stroke();
+  ctx.fillStyle = '#216768'; font(19, 600); ctx.fillText('每一种日常，都值得被看见。', 80, 1306);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#a06a1c'; font(16); ctx.fillText('海盐青瓷 × 月白青蓝 · 晴空档案室', 1000, 1306);
   return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('图片生成失败，请使用文字版。')), 'image/png'));
 }
 

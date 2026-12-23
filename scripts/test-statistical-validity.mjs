@@ -5,7 +5,7 @@
  * ★ 10-13 新增（对应审查任务书 P2#2/#8 与 P6#1）。
  *
  * 为什么统计层需要单独的边界测试：
- *   百分位是这个产品**唯一对外说出的数字**（「你超过了 82% 的大学生」）。
+ *   百分位描述作答对照模拟记录的相对位置。
  *   它的正常路径很容易写对，真正会出事的是边缘 —— 空基准、单样本、全同值、
  *   并列、极值、NaN、缺字段、损坏数据。这些输入在真实使用里迟早会出现
  *   （一个上传的 CSV 里少一列、多一个空行就够了），而它们出错时的表现
@@ -14,6 +14,12 @@
  * 本文件把任务书列出的 8 类边界逐条钉住，另加确定性测试（同样输入必须同样输出）。
  */
 
+import { readFileSync } from 'node:fs';
+import Papa from 'papaparse';
+import { buildFallbackSummary } from '../src/lib/fallback.js';
+import { buildFactsText } from '../src/lib/buildSummary.js';
+import { buildChoicePetals } from '../src/lib/choicePetals.js';
+import { JOURNEY_QUESTIONS } from '../src/lib/surveyJourney.js';
 import { ALL_ATTR_KEYS, QUESTIONS, emptyAnswers } from '../src/lib/surveySchema.js';
 import {
   buildBaseline,
@@ -155,7 +161,7 @@ console.log('\n三 · 输出与计算值一致（图表 / 文字 / 数字三处�
 
   // 冷知识的句子里必须出现它自己的百分位数字（不能是另一套数）
   check('冷知识句子里的数字与 percent 一致',
-    report.facts.lines.every((l) => l.text.includes(String(l.high ? l.pct : 100 - l.pct))));
+    report.facts.lines.every(l => l.text.includes(`第 ${l.pct} 百分位`) && !l.text.includes('%')));
 
   // 所有百分位必须落在 2~98
   check('全部百分位落在 2~98',
@@ -185,6 +191,34 @@ console.log('\n四 · 相似度距离不含派生属性（防重复计权，任�
   const c = { ...b, buddhist: 50 };
   check('仅派生属性不同 → 距离为 0（派生维不参与相似度）',
     distance(c, b) === 0, `实际 ${distance(c, b)}`);
+}
+
+// Same sequence and reference data as the desktop audit. Include tied
+// responses, whose midpoint rank cannot be used as an exact proportion.
+{
+  const answers = Object.fromEntries(JOURNEY_QUESTIONS.map((q, i) => [q.field, q.options['EBDBBBEBCB'.charCodeAt(i)-65].text]));
+  const data = readFileSync(new URL('../public/data/问卷基准数据.csv', import.meta.url), 'utf8');
+  const rows = Papa.parse(data, {header:true, skipEmptyLines:true}).data;
+  const baseline = buildBaseline(toAttributeMatrix(rows));
+  const r = buildReport(answers, baseline);
+  const sport = r.facts.lines.find(l => l.key === 'sport');
+  check('实际基准的运动力有 297 条同分，显示第 43 百分位',
+    baseline.sorted.sport.filter(v => v === r.attributes.sport).length === 297 && sport?.pct === 43);
+  check('运动解释包含真实的组队选择，回答与整份报告分开表述',
+    sport?.text.includes('球场，组队打一场') && sport.text.includes('第 43 百分位') && !sport.text.includes('路过'));
+  const text = buildFactsText(r);
+  const [position] = buildFallbackSummary(r).paragraphs;
+  check('正文、冷知识和模型输入都不将百分位当作人数占比',
+    [position,text,...r.facts.lines.map(l=>l.text)].every(s=>!/(超过|低于|高于)了?\s*\d+%/.test(s))
+      && position.includes('第 84 百分位') && text.includes('第 43 百分位'));
+  for (const pct of [2,50,98]) {
+    const all = Object.fromEntries(ALL_ATTR_KEYS.map(key => [key, pct]));
+    check('分位边界或全同分只报相对位置 ' + pct,
+      factsOf(all).lines.every(l=>l.text.includes('第 ' + pct + ' 百分位') && !l.evidence && !l.text.includes('%')));
+  }
+  const petals = buildChoicePetals(answers);
+  check('早课、运动、毕业等十个星瓣按答题顺序取原答',
+    petals.length === 10 && petals.every((p,i)=>p.index===i && p.id===JOURNEY_QUESTIONS[i].id && p.answer===answers[p.field]));
 }
 
 console.log('\n' + '─'.repeat(64));

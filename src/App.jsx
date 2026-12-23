@@ -26,6 +26,7 @@ import GettingStartedGuide from './components/GettingStartedGuide.jsx';
 import { buildReport } from './lib/results.js';
 import { slotsForPercents } from './lib/campusJourney.js';
 import ProductFooter from './components/ProductFooter.jsx';
+import { AstrolabeSolveTransition } from './components/AstrolabeObservatory.jsx';
 import './novice-experience.css';
 
 /** 粒子层懒加载：@tsparticles 单独成 chunk，不拖首屏（与入场页同一份配置） */
@@ -88,6 +89,10 @@ function CampusApp() {
     // Reports and in-progress answers remain memory-only; refreshing returns to a safe page.
     const page = ['circles', 'upload', 'map', 'story', 'day'].includes(stage) ? stage : ['day-report'].includes(stage)?'day':stage === 'entry' ? '' : circleContext ? 'circles' : '';
     const hash = page ? `#/${page}` : '';
+    if (stage==='entry' && window.location.hash==='#/from-campus') {
+      window.history.replaceState(null, '', window.location.pathname+window.location.search);
+      return;
+    }
     if (window.location.hash !== hash) window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
   }, [stage, scene]);
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [stage, scene]);
@@ -113,6 +118,7 @@ function CampusApp() {
   const [quizSnapshot, setQuizSnapshot] = useState(null);
   const [previousAccount, setPreviousAccount] = useState(undefined);
   const [pendingGuestReport, setPendingGuestReport] = useState(null);
+  const [solvingReport, setSolvingReport] = useState(false);
 
   useEffect(() => {
     if (!['ready', 'offline'].includes(account.status)) return;
@@ -207,7 +213,7 @@ function CampusApp() {
     const draft = readSurveyDraft(undefined, scope);
     const nextDayContext = cleanDaySurveyContext(context?.dayProgress) || cleanDaySurveyContext(draft?.dayContext);
     const completedAnswers = validSurveyAnswers(answers);
-    const suggestionOnlyDraft = Array.isArray(draft?.confirmedFields) && draft.confirmedFields.length === 0 && Object.keys(draft.answers).length > 0;
+    const suggestionOnlyDraft = Boolean(draft?.dayContext) && !Object.keys(draft.answers).length;
     // A completed questionnaire clears its draft. Re-entering from the map must
     // carry those deliberate answers forward, without replacing a newer draft.
     if (nextDayContext && completedAnswers && (!draft || suggestionOnlyDraft)) {
@@ -282,6 +288,8 @@ function CampusApp() {
       setFromCohort(false);
       setStage('cohort');
     } else {
+      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) setSolvingReport(true);
       setStage('report');
     }
   }
@@ -324,7 +332,7 @@ function CampusApp() {
   }
 
   if (['day','day-report'].includes(stage)) {
-    return <div className="min-h-full flex flex-col term-enter stage-day"><IndustrialBackdrop/><HubHud compact statusLabel="可选探索 · 地图一天" onGoEntry={goEntry} onGoCircles={()=>setStage('circles')} accountLabel={account.user?`${account.user.displayName} · 我的圈子`:'登录 / 注册'}/><main className="day-page-main"><Suspense fallback={<Hint text="正在展开今天的地图…"/>}>{stage==='day-report'&&dayRun?<CampusDayResult progress={dayRun} onBack={startDay} onGoQuiz={()=>startQuiz({dayProgress:dayRun})}/>:<CampusDay key={account.user?.id||'guest'} scope={account.user?.id||'guest'} onExit={goEntry} onGoQuiz={progress=>startQuiz({dayProgress:progress})} onComplete={finishDay}/>}</Suspense></main><ProductFooter/></div>;
+    return <div className="min-h-full flex flex-col term-enter stage-day"><IndustrialBackdrop/><HubHud compact statusLabel="可选探索 · 地图一天" onGoEntry={goEntry} onGoCircles={()=>setStage('circles')} accountLabel={account.user?`${account.user.displayName} · 我的圈子`:'登录 / 注册'}/><main className="day-page-main"><Suspense fallback={<Hint text="正在展开今天的地图…"/>}>{stage==='day-report'&&dayRun?<CampusDayResult progress={dayRun} scope={account.user?.id || ''} answers={answers} onBack={startDay} onGoQuiz={()=>startQuiz({dayProgress:dayRun})}/>:<CampusDay key={account.user?.id||'guest'} scope={account.user?.id||'guest'} onExit={goEntry} onGoQuiz={progress=>startQuiz({dayProgress:progress})} onComplete={finishDay}/>}</Suspense></main><ProductFooter/></div>;
   }
 
   if (stage === 'map') {
@@ -374,7 +382,7 @@ function CampusApp() {
           </section>
         )}
         {stage === 'story' ? <Suspense fallback={<Hint text="正在接上这段故事…" />}><CampusStory onStartDay={startDay} initialEpisode={storyEpisodeId} key={account.user?.id||'guest'} scope={account.user?.id||'guest'} onBack={()=>setStage(storyOrigin.current==='report'&&(answers||mapRun)?'report':storyOrigin.current==='map'?'map':'entry')} onGoQuiz={startQuiz}/></Suspense> : stage === 'circles' ? (
-          <Suspense fallback={<Hint text="正在打开圈子…" />}><div className="circle-workspace"><div className={account.user ? "novice-help-strip" : "circle-auth-help"}>{account.user && <span>不确定下一步？可以先看指引，也可以直接操作。</span>}<GettingStartedGuide autoShow={Boolean(account.user)} context="circles" onStartPersonal={startQuiz} onOpenCircles={() => setStage('circles')} /></div><CircleWorkspace key={account.user?.id || 'guest'} pendingInvite={pendingInvite} onInviteHandled={() => setPendingInvite('')} baseline={baseline} onSkip={startQuiz} onPreviewSample={previewSample} sampleBusy={sampleBusy} sampleError={sampleError} onStartQuiz={context => { setCircleContext(context); setAnswers(null); setFromCohort(false); setMapRun(false); setStage('quiz'); }} /><DeploymentHelp /></div></Suspense>
+          <Suspense fallback={<Hint text="正在打开圈子…" />}><div className="circle-workspace"><div className={account.user ? "novice-help-strip" : "circle-auth-help"}>{account.user && <span>不确定下一步？可以先看指引，也可以直接操作。</span>}<GettingStartedGuide context="circles" onStartPersonal={startQuiz} onOpenCircles={() => setStage('circles')} /></div><CircleWorkspace key={account.user?.id || 'guest'} pendingInvite={pendingInvite} onInviteHandled={() => setPendingInvite('')} baseline={baseline} onSkip={startQuiz} onPreviewSample={previewSample} sampleBusy={sampleBusy} sampleError={sampleError} onStartQuiz={context => { setCircleContext(context); setStoryContext(null); setSurveyDayContext(null); setAnswers(null); setFromCohort(false); setMapRun(false); setStage('quiz'); }} /><DeploymentHelp /></div></Suspense>
         ) : error ? (
           <ErrorBlock message={error} onRetry={loadBaselineData} onBack={goEntry} />
         ) : !baseline ? (
@@ -384,6 +392,9 @@ function CampusApp() {
         ) : stage === 'quiz' ? (
           <><SurveyForm dayContext={surveyDayContext} storyContext={storyContext} key={circleContext ? `${circleContext.userId}:${circleContext.id}` : (account.user?.id || 'guest')} draftScope={circleContext ? `${circleContext.userId}:${circleContext.id}` : (account.user?.id || '')} contextLabel={circleContext ? `正在为「${circleContext.name}」填报；完成后需确认提交。` : ''} onComplete={finishQuiz} onPause={circleContext ? () => setStage('circles') : goEntry} onCancel={() => setStage(circleContext ? 'circles' : fromCohort ? 'cohort' : 'entry')} /></>
         ) : stage === 'report' && (answers || mapRun) ? (
+          solvingReport ? (
+            <AstrolabeSolveTransition onDone={() => setSolvingReport(false)} />
+          ) : (
           <Suspense fallback={<Hint text="正在生成你的报告…" />}>
             <ReportView
               key={JSON.stringify([answers, mapRun])}
@@ -401,9 +412,11 @@ function CampusApp() {
               onGoMap={mapRun ? undefined : goMapFromReport}
               onRestart={() => { restart(); setStage('quiz'); }}
               onBackToMap={backToMap}
-              submissionPanel={!mapRun && account.user ? <ReportCircleSubmission key={`${account.user.id}:${JSON.stringify(answers)}`} account={account} context={circleContext} answers={answers} onBack={() => setStage('circles')} /> : null}
+              submissionContext={!mapRun && account.user?.id === circleContext?.userId ? circleContext : null}
+              submissionPanel={!mapRun && account.user ? onStatusChange => <ReportCircleSubmission onStatusChange={onStatusChange} key={`${account.user.id}:${JSON.stringify(answers)}`} account={account} context={circleContext} answers={answers} onBack={() => setStage('circles')} /> : null}
             />
           </Suspense>
+          )
         ) : stage === 'upload' ? (
           <UploadPanel
             onReady={(r) => {

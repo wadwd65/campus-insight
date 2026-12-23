@@ -85,7 +85,7 @@ export function buildEggQuip({ answers, attributes, baseline } = {}) {
     value,
     answered,
     text:
-      `${head}，最突出的一项是「${axisLabel}」：你超过了 ${value}% 的基准人群。` +
+      `${head}，「${axisLabel}」在模拟基准中位于第 ${value} 百分位。` +
       '需要我把这一条写进你的档案吗？',
   };
 }

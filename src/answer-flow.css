@@ -1,0 +1,71 @@
+/* Keep the answer and its confirmation together, in normal document flow.
+   Long answers and an expanded help panel can still grow vertically. */
+.field-edition .stage-quiz .app-content{padding-top:14px}
+.field-edition .stage-quiz .survey-friendly .survey-progress-heading{padding:8px 14px 6px}
+.field-edition .stage-quiz .survey-friendly .survey-progress-track{padding:1px 14px 9px}
+.field-edition .stage-quiz .survey-route-details{margin-top:4px}
+.field-edition .stage-quiz .survey-route-details>summary,
+.field-edition .stage-quiz .survey-question-help>summary{min-height:32px;padding-block:4px}
+.field-edition .stage-quiz .survey-question{padding:4px 0 6px}
+.field-edition .stage-quiz .survey-question h1{margin:0 0 3px}
+.field-edition .stage-quiz .survey-friendly .quiz-options>button{min-height:50px;scroll-margin-top:100px}
+.field-edition .stage-quiz .survey-friendly .quiz-options>button:not(:last-child){margin-bottom:7px}
+.field-edition .stage-quiz .survey-friendly .quiz-options>button>.relative{padding-block:7px}
+.field-edition .stage-quiz .survey-selection-status{min-height:50px;padding:7px 12px;margin:9px 0 0}
+.field-edition .stage-quiz .survey-bottom-rail{margin-top:9px;padding:0;border-top:0;scroll-margin-bottom:max(14px,env(safe-area-inset-bottom))}
+.field-edition .stage-quiz .survey-friendly .survey-navigation{padding:5px}
+.field-edition .stage-quiz .survey-friendly .survey-next{min-height:48px;padding:9px 16px;line-height:1.4;white-space:normal;gap:8px}
+.field-edition .stage-quiz .survey-friendly .survey-next>span{flex-shrink:0}
+.survey-side-note{margin:10px 4px 0;font-size:14px;line-height:1.6;color:#235657}
+.active-story{scroll-margin-top:86px}
+.prior-archive{font-size:14px;margin-top:14px;text-decoration:underline;text-underline-offset:4px;color:#1b6058}
+@media (max-height:840px) and (min-width:901px){
+  .field-edition .stage-quiz .app-content{padding-top:7px}
+  .field-edition .stage-quiz .survey-friendly .quiz-options>button{min-height:46px}
+  .field-edition .stage-quiz .survey-friendly .quiz-options>button:not(:last-child){margin-bottom:5px}
+  .field-edition .stage-quiz .survey-friendly .quiz-options>button>.relative{padding-block:4px}
+  .field-edition .stage-quiz .survey-question h1{font-size:26px;line-height:1.27}
+  .field-edition .stage-quiz .survey-previous-link{margin:4px 0;padding:4px 10px}
+  .field-edition .stage-quiz .survey-selection-status>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 14px}
+  .field-edition .stage-quiz .survey-selection-status{padding:4px 10px;min-height:42px}
+  .field-edition .stage-quiz .survey-selection-status .moment-stamp{width:32px;height:32px}
+  .field-edition .stage-quiz .survey-selection-status p{margin:0}
+}
+@media(max-width:900px){
+  .field-edition .stage-quiz .app-content{padding:10px clamp(12px,4vw,22px) max(20px,env(safe-area-inset-bottom))}
+  .field-edition .stage-quiz .survey-friendly .survey-next{flex:1;min-width:0;font-size:15px;padding-inline:8px}
+  .field-edition .stage-quiz .survey-navigation>button:first-child{min-width:auto;padding-inline:10px}
+  .field-edition .stage-quiz .survey-route-details>summary,
+  .field-edition .stage-quiz .survey-question-help>summary{min-height:38px}
+  .field-edition .stage-quiz .survey-question h1{font-size:23px;line-height:1.35}
+  .field-edition .stage-quiz .survey-previous-link{margin:5px 0;padding:5px 10px}
+}
+
+
+.landing-pet-dock:empty{display:none}
+.landing-pet-dock{margin-left:auto}
+.landing-pet-dock .pet-docked{font-size:12px;color:#215c50;background:#f9fff9;border:1px solid #aacbc2;border-radius:999px;white-space:nowrap;min-height:40px;padding:6px 11px;cursor:pointer}
+@media(max-width:620px){
+  .field-edition .landing-brand{width:100%}
+  .landing-pet-dock .pet-docked{padding-inline:8px}
+}
+@media(min-width:621px) and (max-width:900px){
+  .field-edition .landing-brand:has(.pet-docked) small{display:none}
+}
+
+/* The companion now lives on the home screen only. Reclaim the two side gutters. */
+.field-edition .stage-story{padding-right:0}
+.field-edition .stage-day .day-page-main{padding:14px clamp(16px,3vw,36px) 40px}
+.field-edition .stage-day .day-heading{padding-bottom:10px}
+.field-edition .stage-day .day-heading h1{font-size:clamp(24px,2.3vw,32px);margin:1px 0 3px}
+.field-edition .stage-day .day-status-bar{margin:9px 0}
+.field-edition .stage-day .day-timeline{margin:8px 0 13px;padding-bottom:10px}
+.field-edition .stage-day .day-action-footer{scroll-margin-bottom:18px}
+@media(min-width:851px) and (max-height:900px){
+  .field-edition .day-workspace .day-question{padding:14px 17px}
+  .field-edition .day-workspace .day-question h2{margin:6px 0 7px;font-size:24px}
+  .field-edition .day-workspace .day-action-cards{gap:6px;margin-block:10px}
+  .field-edition .day-workspace .day-action-cards button{padding:7px 12px}
+  .field-edition .day-workspace .day-action-cards button>span+span{margin:2px 0;font-size:12px}
+  .field-edition .day-workspace .day-action-cards button small{font-size:11px}
+}

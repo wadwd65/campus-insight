@@ -45,29 +45,24 @@ export const MARKDOWN_PATTERNS = [
 
 /**
  * 从文本里抽出所有**百分数**（`82%` / `82.5%`）。
- * 只查百分数是刻意的：它是这个产品唯一对外报出的数字形态，
- * 也是最容易被编造、且一编就露馅的一类。普通数字（"三段""两个人"）不查，避免误报。
+ * 只允许将时间占比当作百分数。百分位采用方向词描述，防止把位置转写为人数。
  */
 export function percentsIn(text) {
-  return [...String(text).matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map((m) => Number(m[1]));
+  return [...String(text).matchAll(/(\d+(?:\.\d+)?)\s*[%％]/g)].map((m) => Number(m[1]));
 }
 
 /**
  * 收集"允许出现的百分数"白名单。
  *
  * @param {object} facts buildSummaryFacts() 的输出，或任何形如
- *        { percents:[{value}], timeSplit:[{value}], coldFacts:[{text}] } 的对象
+ *        { timeSplit:[{value}] } 的对象
  */
 function allowedPercents(facts) {
   const out = new Set();
   const add = (v) => { if (Number.isFinite(v)) out.add(Math.round(v)); };
   if (!facts) return out;
-  for (const p of facts.percents ?? []) add(p.value);
+  // Only time shares use percent signs. A tied percentile is not a share.
   for (const t of facts.timeSplit ?? []) add(t.value);
-  // 冷知识句子里出现的「超过/低于 X%」也是合法数字
-  for (const c of facts.coldFacts ?? []) for (const v of percentsIn(c.text)) add(v);
-  // 百分位被夹在 2~98，模型可能写"98%"/"2%"这两种边界
-  add(2); add(98);
   return out;
 }
 
@@ -121,6 +116,9 @@ export function validateSummary(text, { facts = null, minLen = 60, tolerance = 1
         issues.push({ type: 'ungrounded-narrative', detail: '把未提供的大学经历或年级变化写成事实' });
         break;
       }
+    }
+    if (/(?:超过|高于|低于|领先|超越|击败)了?\s*\d+(?:\.\d+)?\s*[%％]/.test(s)) {
+      issues.push({ type: 'invalid-rank', detail: '把百分位写成了精确人数占比' });
     }
     const allowed = allowedPercents(facts);
     if (allowed.size) {

@@ -8,7 +8,7 @@ import {buildBaseline,toAttributeMatrix} from '../src/lib/matrix.js';
 import {parseCsvText} from '../src/lib/parseCsv.js';
 import {cleanSurveyRows} from '../src/lib/surveyClean.js';
 import {previewAnswers} from '../src/lib/previewProfiles.js';
-import {saveSurveyDraft,readSurveyDraft} from '../src/lib/surveyDraft.js';
+import {saveSurveyDraft,readSurveyDraft,SURVEY_DRAFT_KEY} from '../src/lib/surveyDraft.js';
 import {saveSurveyReport,readSurveyReportSnapshot} from '../src/lib/surveyReportSession.js';
 const baseline=buildBaseline(toAttributeMatrix(cleanSurveyRows(parseCsvText(fs.readFileSync(new URL('../public/data/问卷基准数据.csv',import.meta.url),'utf8')).rows).records));
 const walk=ids=>ids.reduce((p,id)=>chooseDay(continueDay(p),id),newDay());
@@ -41,5 +41,21 @@ test('问卷草稿和最终报告保留可重放来源，原答案优先；额�
  saveSurveyReport(answers,storage,'guest',{...bridge.context,password:'PRIVATE',progress:{...a,email:'PRIVATE'}});const saved=readSurveyReportSnapshot(storage);
  assert.deepEqual(saved.answers,answers);assert.deepEqual(saved.dayContext,bridge.context);assert.ok(!JSON.stringify([...m]).includes('PRIVATE'));
  assert.equal(cleanDaySurveyContext(newDay()),null);assert.equal(cleanDaySurveyContext({...a,history:['UNKNOWN']}),null);assert.equal(cleanDaySurveyContext({...a,history:Array(11).fill('slow')}),null);
+});
+test('旧版预填值不算已答，暂停与改线后也只恢复本人确认过的答案',()=>{
+ const m=new Map(),storage={setItem:(k,v)=>m.set(k,v),getItem:k=>m.get(k),removeItem:k=>m.delete(k)};
+ const bridge=buildDaySurveyBridge(walk(['front'])),early='早八到教室',late='毕业最想带走';
+ const later={[late]:'宿舍的那群人'},mixed={...bridge.suggestions,...later};
+ saveSurveyDraft(9,mixed,storage,'',null,bridge.context,[late]);
+ assert.deepEqual(readSurveyDraft(storage),{index:0,answers:later,dayContext:bridge.context,confirmedFields:[late]});
+ const raw=JSON.parse(m.get(SURVEY_DRAFT_KEY));
+ // Older builds included the automatic choice in answers, sometimes without a separate confirmation list.
+ for(const confirmedFields of [[late],undefined]){
+   m.set(SURVEY_DRAFT_KEY,JSON.stringify({...raw,answers:mixed,confirmedFields}));
+   assert.deepEqual(readSurveyDraft(storage).answers,later);
+ }
+ saveSurveyDraft(9,mixed,storage,'',null,bridge.context,[early,late]);
+ assert.equal(readSurveyDraft(storage).index,1);
+ assert.deepEqual(readSurveyDraft(storage).answers,mixed);
 });
 console.log(`小游戏到问卷的真实联系：${count}项通过`);

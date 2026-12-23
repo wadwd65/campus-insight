@@ -73,7 +73,7 @@ export default function HomeShowcase({ baseline, onGoQuiz, onStartDay }) {
       <div className="home-feature-copy">
         <p className="home-section-kicker"><span>02 / 校园情境</span> 让选择有一个发生的地方</p>
         <h2 id="home-campus-title">先走进校园，<br />再回头认识自己。</h2>
-        <p className="home-feature-lead">这是与问卷联动的情境地图。每次选择带来答题建议，回到问卷后由你核对。右上方的3D校园则用于自由参观。</p>
+        <p className="home-feature-lead">部分行动会带出问卷建议，采不采纳由你决定。走完后，还可以回到沿途地点看看。</p>
         <details className="home-demo-details"><summary>先试玩一次情境选择 <span aria-hidden="true">＋</span></summary><fieldset className="home-route-choices"><legend>还有十分钟，你想先去哪儿？</legend>
           {DAY_OPENING.task.choices.map(choice => <button key={choice.id} type="button" aria-pressed={opening === choice.id} onClick={() => setOpening(choice.id)}>{choice.label}<span aria-hidden="true">{opening === choice.id ? '✓' : '→'}</span></button>)}
         </fieldset>

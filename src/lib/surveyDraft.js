@@ -1,9 +1,18 @@
 import {cleanStoryReflection} from './campusStory.js';
-import {cleanDaySurveyContext} from './daySurveyBridge.js';
-import { MATRIX_VERSION, QUESTIONS as CANONICAL_QUESTIONS, isKnownOption } from './surveySchema.js';
+import {buildDaySurveyBridge,cleanDaySurveyContext} from './daySurveyBridge.js';
+import { MATRIX_VERSION, isKnownOption } from './surveySchema.js';
 import { JOURNEY_QUESTIONS as QUESTIONS, journeyIndex } from './surveyJourney.js';
 
 export const SURVEY_DRAFT_KEY = 'campus-insight:survey-draft';
+
+// Only deliberate answers count towards progress. The route itself is sufficient
+// to rebuild pending recommendations, even if the user changes a decision later.
+function personalAnswers(answers, confirmedFields) {
+  const confirmed = Array.isArray(confirmedFields) ? new Set(confirmedFields) : null;
+  return Object.fromEntries(QUESTIONS
+    .filter(q => (!confirmed || confirmed.has(q.field)) && isKnownOption(q.field, answers?.[q.field]))
+    .map(q => [q.field, answers[q.field]]));
+}
 
 /** Only retain valid answers in this tab; storage failures never block the quiz. */
 export function readSurveyDraft(storage, scope = '') {
@@ -11,43 +20,47 @@ export function readSurveyDraft(storage, scope = '') {
     const draft = JSON.parse((storage ?? globalThis.sessionStorage)?.getItem(scope ? `${SURVEY_DRAFT_KEY}:${scope}` : SURVEY_DRAFT_KEY) || 'null');
     if (!draft || draft.version !== MATRIX_VERSION || !Number.isInteger(draft.index)
       || draft.index < 0 || draft.index >= QUESTIONS.length) return null;
-    const answers = {};
-    for (const q of QUESTIONS) {
-      if (isKnownOption(q.field, draft.answers?.[q.field])) answers[q.field] = draft.answers[q.field];
+    const requested = draft.questionId ? journeyIndex(draft.questionId) : QUESTIONS.length - 1;
+    if (requested < 0) return null;
+    const storyContext = cleanStoryReflection(draft.storyContext);
+    const dayContext = cleanDaySurveyContext(draft.dayContext);
+    const answers = personalAnswers(draft.answers, draft.confirmedFields);
+    // A legacy map draft can include automatic values without any evidence of
+    // confirmation. Leave a matching value as a suggestion for review.
+    if (dayContext && !Array.isArray(draft.confirmedFields)) {
+      const suggestions = buildDaySurveyBridge(dayContext).suggestions;
+      for (const field of Object.keys(answers)) {
+        if (answers[field] === suggestions[field]) delete answers[field];
+      }
     }
-    if (!draft.questionId && CANONICAL_QUESTIONS.slice(0,draft.index).some(q=>!answers[q.field])) return null;
-    if (draft.questionId && journeyIndex(draft.questionId)<0) return null;
-    // Legacy drafts start at their first unanswered new-route stop, retaining all choices.
-    const firstMissing=QUESTIONS.findIndex(q=>!answers[q.field]);
-    const requested=draft.questionId?journeyIndex(draft.questionId):firstMissing;
-    const index=requested<0?QUESTIONS.length-1:requested;
-    if (draft.questionId && QUESTIONS.slice(0,index).some(q=>!answers[q.field])) return null;
-    const confirmedFields = Array.isArray(draft.confirmedFields)
-      ? draft.confirmedFields.filter(field => Boolean(answers[field]))
-      : null;
+    const fields = Object.keys(answers);
+    if (draft.index > 0 && !fields.length && !dayContext && !storyContext) return null;
+    // Jumping between petals leaves gaps. Resume at the first one, retaining
+    // later choices. Finished drafts can be reopened at the requested question.
+    const firstMissing = QUESTIONS.findIndex(q => !answers[q.field]);
     return {
-      index,
+      index: firstMissing < 0 ? requested : firstMissing,
       answers,
-      ...(cleanStoryReflection(draft.storyContext)?{storyContext:cleanStoryReflection(draft.storyContext)}:{}),
-      ...(cleanDaySurveyContext(draft.dayContext)?{dayContext:cleanDaySurveyContext(draft.dayContext)}:{}),
-      ...(confirmedFields?{confirmedFields}:{}),
+      ...(storyContext ? { storyContext } : {}),
+      ...(dayContext ? { dayContext } : {}),
+      ...(dayContext || Array.isArray(draft.confirmedFields) ? { confirmedFields: fields } : {}),
     };
   } catch { return null; }
 }
 
 export function saveSurveyDraft(index, answers, storage, scope = '', storyContext, dayContext, confirmedFields) {
   try {
-    const cleanConfirmed = Array.isArray(confirmedFields)
-      ? [...new Set(confirmedFields.filter(field => isKnownOption(field, answers?.[field])))]
-      : undefined;
+    const cleanAnswers = personalAnswers(answers, confirmedFields);
+    const cleanStory = cleanStoryReflection(storyContext);
+    const cleanDay = cleanDaySurveyContext(dayContext);
     (storage ?? globalThis.sessionStorage)?.setItem(scope ? `${SURVEY_DRAFT_KEY}:${scope}` : SURVEY_DRAFT_KEY, JSON.stringify({
       version: MATRIX_VERSION,
       index,
       questionId: QUESTIONS[index]?.id,
-      answers,
-      ...(cleanStoryReflection(storyContext)?{storyContext:cleanStoryReflection(storyContext)}:{}),
-      ...(cleanDaySurveyContext(dayContext)?{dayContext:cleanDaySurveyContext(dayContext)}:{}),
-      ...(cleanConfirmed?{confirmedFields:cleanConfirmed}:{}),
+      answers: cleanAnswers,
+      ...(cleanStory ? { storyContext: cleanStory } : {}),
+      ...(cleanDay ? { dayContext: cleanDay } : {}),
+      ...(cleanDay || Array.isArray(confirmedFields) ? { confirmedFields: Object.keys(cleanAnswers) } : {}),
     }));
   } catch { /* Disabled storage is a supported browser setting. */ }
 }

@@ -23,6 +23,7 @@
 import { QUESTIONS, REQUIRED_COLUMNS } from './surveySchema.js';
 import Papa from 'papaparse';
 import { normalizeHeader } from './text.js';
+import { isDistributionHeader, DISTRIBUTION_HINT } from './parseCsv.js';
 
 /** CSV 字段转义：含逗号/引号/换行时用双引号包住，内部引号翻倍。 */
 function esc(v) {
@@ -116,6 +117,9 @@ export function mergeCsvTexts(texts) {
     const data = parsed.data;
     const possibleHeader = data[0].map(normalizeHeader);
     const hasHeader = possibleHeader.some((c) => REQUIRED_COLUMNS.includes(c) || c === '编号');
+    if (!hasHeader && isDistributionHeader(possibleHeader)) {
+      throw new Error(`第 ${fileIndex + 1} 份文件为逐题统计表。${DISTRIBUTION_HINT}`);
+    }
     const header = hasHeader ? possibleHeader : firstHeader;
     if (!header) throw new Error('第一份文件需要包含问卷列名。');
     if (hasHeader) {

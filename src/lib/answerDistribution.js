@@ -1,4 +1,5 @@
 import Papa from 'papaparse';
+import { DISTRIBUTION_FIELDS } from './parseCsv.js';
 import { QUESTIONS } from './surveySchema.js';
 
 /** Count cleaned answers directly. These proportions never use the simulated baseline. */
@@ -23,9 +24,12 @@ export function buildAnswerDistributions(records) {
 }
 
 /** Aggregate counts only: no identifiers or individual answer rows. */
-export function buildAnswerDistributionCsv(distributions) {
+export function buildAnswerDistributionCsv(distributions, {
+  sourceLabel = '来源未标注',
+  scopeNote = '逐题汇总，分母为各题有效作答数。',
+} = {}) {
   return Papa.unparse({
-    fields: ['题目', '选项', '人数', '占比（%）', '本题有效作答数'],
-    data: distributions.flatMap((q) => q.options.map((o) => [q.field, o.text, o.count, o.pct, q.total])),
+    fields: [...DISTRIBUTION_FIELDS, '数据来源', '统计范围'],
+    data: distributions.flatMap((q) => q.options.map((o) => [q.field, o.text, o.count, o.pct, q.total, sourceLabel, scopeNote])),
   }, { newline: '\r\n', escapeFormulae: true });
 }

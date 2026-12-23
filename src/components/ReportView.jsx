@@ -26,7 +26,10 @@ import { MonoTag, ArchiveSectionHead } from './TermHead.jsx';
 import { labelOf, QUESTIONS } from '../lib/surveySchema.js';
 import GeometricBackdrop from './GeometricBackdrop.jsx';
 import CampusFieldLog from './CampusFieldLog.jsx';
+import CampusMemory from './CampusMemory.jsx';
 import DaySurveyConnection from './DaySurveyConnection.jsx';
+import AstrolabeObservatory from './AstrolabeObservatory.jsx';
+import ChoiceWeaveAstrolabe from './ChoiceWeaveAstrolabe.jsx';
 
 import {useAccount} from '../lib/accounts.jsx';
 import NavButton from './NavButton.jsx';
@@ -65,6 +68,7 @@ export default function ReportView({
   onRestart,
   onBackToMap,
   submissionPanel,
+  submissionContext,
   onGoStory,
   storyContext,
   onApplyAnswers,
@@ -97,6 +101,16 @@ export default function ReportView({
   const titleRef = useRef(null);
   const [exported, setExported] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  // ReportView is keyed to the confirmed answers. A changed answer starts a
+  // fresh review without inheriting a previous receipt or consent.
+  const [submissionState, setSubmissionState] = useState(null);
+  const targetCircle = submissionPanel && (submissionState?.circle || submissionContext);
+  const delivered = submissionState?.phase === 'saved';
+  const unsure = submissionState?.phase === 'uncertain';
+  const sending = submissionState?.phase === 'sending';
+  const shareMessage = delivered ? '本轮已提交' : unsure ? '提交结果待核实' : sending ? '正在提交' : '本轮尚未提交';
+  const shareAction = delivered ? '查看提交记录' : unsure ? '核对提交结果' : sending ? '查看进度' : '核对并提交';
+  const [observatoryOpen, setObservatoryOpen] = useState(false);
 
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
@@ -227,6 +241,18 @@ export default function ReportView({
   return (
     <div className="archive" id="archive-top">
       {/* 页首天空窗：只占上方，mask 渐隐进纸面。全站那层 fixed 天空在本页被 :has() 关掉。 */}
+      {observatoryOpen && (
+        <AstrolabeObservatory
+          mode="report"
+          title="个人行迹 · 校园星盘观测台"
+          subtitle={`${meta.id} · ${answers ? '五维百分位与十题回放' : '行动地图 · 五维百分位'}`}
+          percents={report.percents}
+          answers={answers}
+          report={report}
+          headline={closing}
+          onClose={() => setObservatoryOpen(false)}
+        />
+      )}
       <div className="archive-sky" aria-hidden="true" />
 
       <div className="archive-grid">
@@ -275,7 +301,13 @@ export default function ReportView({
         {/* ── 主栏 ────────────────────────────────────────── */}
         <article className="archive-main" aria-label="个人校园档案">
           <header className="archive-head">
-            <p className="archive-head-kicker">{fromMap ? '行动档案已生成' : '十题已完成 · 个人档案已生成'}</p>
+            <p className="archive-head-kicker">{fromMap ? '自由行动账本 · 探索结果' : '十题已完成 · 个人档案已生成'}</p>
+            {targetCircle && (
+              <div className={delivered ? 'report-circle-progress is-delivered' : 'report-circle-progress'}>
+                <div role="status"><strong>{shareMessage}</strong><span>{targetCircle.name}</span></div>
+                <a className="report-submit-shortcut" href="#report-submission" onClick={scrollWithinReport}>{shareAction} <span aria-hidden="true">↓</span></a>
+              </div>
+            )}
             <h1 ref={titleRef} tabIndex={-1} className="archive-title" style={{ fontSize: titleSize }}>
               你的校园，有迹可循。
             </h1>
@@ -290,12 +322,15 @@ export default function ReportView({
               <span>基准为 2000 条模拟数据，非真实调查</span>
             </div>
             <p className="report-opening">{closing}</p>
-            <section className="report-personal-reading" aria-label="基于本次回答的个人解读"><h2>这份回答里，看见了怎样的你？</h2>{fallbackText(report, { name }).split('\n\n').slice(0,2).map((text,index)=><p key={index}>{text}</p>)}<small>本地规则解读 · 与下方图表使用同一份回答 · 可继续查看每一道题的影响</small></section>
+            <section className="report-personal-reading" aria-label="基于本次回答的个人解读"><h2>这份回答里，看见了怎样的你？</h2>{fallbackText(report, { name }).split('\n\n').slice(0,2).map((text,index)=><p key={index}>{text}</p>)}<small>{fromMap ? '自由行动的分数只用于本次探索，不会写入圈子答卷。' : '下方星盘可以回看每一题，毕业时最想留下的那一幕也在等你。'}</small></section>
             <div className="report-highlights" aria-label="画像中数值较高的三项">
               {[...report.radar].sort((a,b) => b.value - a.value).slice(0,3).map((d) => <div key={d.key}><span>{d.axis}</span><b>{d.value}<small>百分位</small></b></div>)}
             </div>
             <div className="report-quick-actions" id="report-save-actions" aria-label="保存与分享报告">
-              {submissionPanel && <a className="report-submit-shortcut" href="#report-submission" onClick={scrollWithinReport}>提交到我的圈子 <span aria-hidden="true">↓</span></a>}
+              {submissionPanel && !targetCircle && <a className="report-submit-shortcut" href="#report-submission" onClick={scrollWithinReport}>提交到我的圈子 <span aria-hidden="true">↓</span></a>}
+              <button type="button" className="astro-obs-trigger" onClick={() => setObservatoryOpen(true)}>
+                <i aria-hidden="true" /> 校园星盘观测台 ↗
+              </button>
               <button type="button" className="report-save-card" disabled={cardState === 'saving'} onClick={async () => {
                 setCardState('saving');
                 try { await downloadReportCard(report, { id: meta.id, closing }); setCardState('saved'); }
@@ -312,13 +347,27 @@ export default function ReportView({
             </div>
           </header>
 
-          {submissionPanel && <div id="report-submission" className="report-submission-target">{submissionPanel}</div>}
+          {submissionPanel && <div id="report-submission" className="report-submission-target">
+            {typeof submissionPanel === 'function' ? submissionPanel(setSubmissionState) : submissionPanel}
+          </div>}
           <div className="report-user-guide report-user-guide-compact" aria-label="报告使用指引">
-            <div className="survey-help-heading"><p className="survey-question-kicker">{submissionPanel ? '我的档案 · 自主决定是否提交' : fromMap ? '行动地图报告' : '个人报告 · 本机预览'}</p><button type="button" onClick={() => setShowGuide((visible) => !visible)} aria-expanded={showGuide} aria-controls="report-reading-help">{showGuide ? '收起说明' : '如何使用这份报告？'}</button></div>
-            <div id="report-reading-help" hidden={!showGuide}><h2>报告已生成，下一步这样做</h2><p>{submissionPanel ? '想把这份答案交到圈子？点“提交到我的圈子”，选好圈子并确认共享即可，管理员本人也能提交。' : '先看图表和解释，喜欢的话可以保存为图片或复制文字。'}</p><p className="report-guide-note">{submissionPanel ? '只有勾选同意并确认提交后才会保存到圈子，提交成功会有明确提示。' : '生成个人报告不会把答卷交给管理员；在线解读的状态会在「给你的话」中说明。'}</p></div>
+            <div className="survey-help-heading"><p className="survey-question-kicker">{targetCircle ? shareMessage : submissionPanel ? '我的档案 · 自主决定是否提交' : fromMap ? '行动地图报告' : '个人报告 · 本机预览'}</p><button type="button" onClick={() => setShowGuide((visible) => !visible)} aria-expanded={showGuide} aria-controls="report-reading-help">{showGuide ? '收起说明' : '如何使用这份报告？'}</button></div>
+            <div id="report-reading-help" hidden={!showGuide}><h2>报告已生成，下一步这样做</h2><p>{targetCircle ? (delivered ? '已交答卷可在圈子中查看、撤回或重新填报。' : '可在上方查看本轮交卷状态，核对十道题的回答和共享范围。') : submissionPanel ? '想把这份答案交到圈子？点“提交到我的圈子”，选好圈子并确认共享即可，管理员本人也能提交。' : '先看图表和解释，喜欢的话可以保存为图片或复制文字。'}</p><p className="report-guide-note">{delivered ? '如果修改个人报告，圈子里的答卷不会自动更新。' : submissionPanel ? '只有勾选同意并确认提交后才会保存到圈子，提交成功会有明确提示。' : '生成个人报告不会把答卷交给管理员；在线解读的状态会在「给你的话」中说明。'}</p></div>
           </div>
 
-      <DaySurveyConnection context={dayContext} answers={report.answers} />
+      <DaySurveyConnection context={dayContext} answers={report.answers} fromMap={fromMap} />
+      {report.answers && Object.keys(report.answers).length > 0 && (
+        <section className="report-weave-showcase" aria-label="十择合环个人星盘">
+          <div className="report-weave-aside">
+            <ChoiceWeaveAstrolabe answers={report.answers} variant="report" title="十个选择，一枚星盘"
+              subtitle="轻触星瓣，回看你的选择。" />
+            <button type="button" className="report-weave-open-obs" onClick={() => setObservatoryOpen(true)}>
+              进入全屏星盘观测台 ✦
+            </button>
+          </div>
+          <CampusMemory answers={report.answers} />
+        </section>
+      )}
       <details className="report-supporting-records">
         <summary>回看十个选择，留下一张纪念卡</summary>
         {onGoStory&&<JourneyContinuity context={storyContext} answers={answers} onGoStory={onGoStory} onStartDay={openDay} onGoMap={onGoMap} fromMap={fromMap}/>}
@@ -471,7 +520,7 @@ export default function ReportView({
             <details className="mt-3 text-xs" style={{ color: 'var(--ink-on-paper-soft)' }}>
               <summary className="cursor-pointer">可选：打开自由行动账本（四时段地点探索，独立附加体验）</summary>
               <p className="mt-1.5 leading-5">
-                自由行动账本使用四个时段地点累加属性，与十题情境问卷分属不同玩法。
+                四个时段的行动会生成独立探索结果。刷新后可回看原问卷档案，离开前可下载路线小记。
                 <button type="button" onClick={onGoMap} className="ml-2 underline" style={{ color: 'var(--ark-deep)' }}>
                   进入自由行动账本 →
                 </button>
@@ -484,9 +533,9 @@ export default function ReportView({
       {nextStep && (
         <section className="report-next-step" aria-label="下一步建议">
           <p className="report-next-step-kicker">下一步 · 只做一件小事</p>
-          <h2 className="report-next-step-title">你在「{nextStep.label}」上处在 {nextStep.value}% 的位置，不必补短板——先做这一件：</h2>
+          <h2 className="report-next-step-title">「{nextStep.label}」在模拟基准中位于第 {nextStep.value} 百分位。这周，试一件小事。</h2>
           <p className="report-next-step-text">{nextStep.text}</p>
-          <p className="report-next-step-note">这条建议由五维里最低的一项推出，不构成评价；不想做可以换一件同类的小事。</p>
+          <p className="report-next-step-note">这条建议参考了五项中相对位置最低的一项。你可以按自己的节奏决定要不要试试。</p>
         </section>
       )}
 

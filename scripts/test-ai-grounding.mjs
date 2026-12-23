@@ -46,8 +46,8 @@ const report = buildReport(answers, baseline);
 const facts = buildSummaryFacts(report);
 
 // 合法的"好输出"：只使用白名单里的数字
-const goodPct = facts.percents[0].value;
-const GOOD = `你在深夜出没地选了「${answers[QUESTIONS[0].field]}」，期末安排选了「${answers[QUESTIONS[1].field]}」。这套选择的相对位置在模拟基准中为 ${goodPct}%。\n\n` +
+const goodPct = facts.timeSplit[0].value;
+const GOOD = `你在深夜出没地选了「${answers[QUESTIONS[0].field]}」，期末安排选了「${answers[QUESTIONS[1].field]}」。这套回答推算的学习时间占比为 ${goodPct}%。\n\n` +
   `这两个回答让休息与复习出现在同一份日常里。先回看最近一次真实安排，会比只看称号更具体。\n\n` +
   `不妨试着给下一次复习留出一个明确的开始时间，再看看这样的安排是否适合自己。`;
 
@@ -59,6 +59,8 @@ console.log('\n一 · 好输出必须通过（闸门不能误报）');
 
 console.log('\n二 · 编造数字必须抓出来');
 {
+  check('即使恰好和时间占比重合，也不应把百分位当成人数比例',
+    validateSummary('你超过了 ' + goodPct + '% 的模拟记录。', {facts}).issues.some(i => i.type === 'invalid-rank'));
   // 数据里根本没有 "77%"，这句是模型编的
   const bad = GOOD.replace(String(goodPct), '77');
   const v = validateSummary(bad, { facts });

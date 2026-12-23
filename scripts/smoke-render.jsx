@@ -103,9 +103,10 @@ check('渲染出五站路线第一题的全部选项', JOURNEY_QUESTIONS[0].opti
 check('答题页明确当前站点与本题切面', quizText.includes('校园行迹五站') && quizText.includes('本题只看') && quizText.includes('到课节奏'));
 check('底部操作集中在有名称的区域，选项有具体解释', quizHtml.includes('survey-bottom-rail') && quizText.includes('答题进度与翻页') && JOURNEY_QUESTIONS[0].options.every(o=>quizText.includes(o.contextHint)));
 check(
-  `显示题号进度 1 / ${QUESTIONS.length}`,
-  quizText.includes(`1 / ${QUESTIONS.length}`),
-  `（第 1 题 / 共 ${QUESTIONS.length} 题）`,
+  '区分当前题号和已答进度，第一题尚未作答',
+  /第\s*1\s*题/.test(quizText) && quizText.includes('已答 0 / ' + QUESTIONS.length)
+    && quizHtml.includes('aria-valuenow="0"'),
+  '首屏应标明第 1 题，进度为 0',
 );
 
 // ── 2 · 结果页（快入口） ──
@@ -150,7 +151,7 @@ check('标题与三块内容都在', ['这个班的位置', '这个班分成几�
 check('给出了「最像的人」', /非常像|挺像|有点像/.test(cohortText));
 check('写明了示例数据是模拟的', cohortText.includes('模拟生成'));
 check('逐题统计真正接入群体页，并保留与模拟百分位不同的分母说明',
-  cohortText.includes('回到大家真实的选择') && cohortText.includes('分母为本题 48 份有效作答') && cohortText.includes('导出十题统计 CSV'));
+  cohortText.includes('逐题查看文件中的选择') && cohortText.includes('统计 CSV 只含汇总数据') && cohortText.includes('分母为本题 48 份有效作答') && cohortText.includes('导出十题统计 CSV'));
 
 // 「你落在『?』」那一句必须印中文组名。
 // groupOf() 返回的是键（academic/buddhist…），漏了 key→name 的映射就会把英文键印到页面上 ——

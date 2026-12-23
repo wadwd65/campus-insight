@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import Papa from 'papaparse';
 import { QUESTIONS, REQUIRED_COLUMNS } from '../src/lib/surveySchema.js';
-import { parseCsvText } from '../src/lib/parseCsv.js';
+import { parseCsvText, CSV_ERROR } from '../src/lib/parseCsv.js';
+import { buildProfileCsv, mergeCsvTexts } from '../src/lib/exportProfile.js';
 import { cleanSurveyRows } from '../src/lib/surveyClean.js';
 import { buildAnswerDistributions, buildAnswerDistributionCsv } from '../src/lib/answerDistribution.js';
 import { decodeCsvBytes } from '../src/lib/decodeCsv.js';
@@ -40,12 +41,33 @@ check('缺失或未知答案不进入分母，原输入不被修改', () => {
   assert.equal(q.total,1); assert.equal(q.options[0].pct,100);
   buildAnswerDistributions(records); assert.deepEqual(records,before);
 });
-check('导出是48行选项汇总，不携带个人编号、原始行号或额外字段', () => {
-  const output=buildAnswerDistributionCsv(distributions);
+check('导出只含逐项汇总、来源和统计范围，不携带个人编号或原始行号', () => {
+  const sourceLabel='合成示例 · 非真实调查', scopeNote='48 份合成答卷，不代表真实班级。';
+  const output=buildAnswerDistributionCsv(distributions,{sourceLabel,scopeNote});
   const parsed=Papa.parse(output,{header:true});
   assert.equal(parsed.data.length,QUESTIONS.reduce((n,q)=>n+q.options.length,0));
-  assert.deepEqual(parsed.meta.fields,['题目','选项','人数','占比（%）','本题有效作答数']);
+  assert.deepEqual(parsed.meta.fields,['题目','选项','人数','占比（%）','本题有效作答数','数据来源','统计范围']);
+  assert.ok(parsed.data.every(row=>row['数据来源']===sourceLabel && row['统计范围']===scopeNote));
   assert.doesNotMatch(output,/S00\d\d|_id|__line|编号/);
+});
+check('新旧版汇总表误导入，直接指明应上传何种文件', () => {
+  const legacy='\uFEFF人数,题目,选项,本题有效作答数,占比（%）\r\n12,深夜出没地,宿舍床上,48,25';
+  const survey=buildProfileCsv(records[0]);
+  for (const file of [legacy, buildAnswerDistributionCsv(distributions)]) {
+    const parsed=parseCsvText(file,REQUIRED_COLUMNS);
+    assert.equal(parsed.ok,false);
+    assert.equal(parsed.errors[0].code,CSV_ERROR.SUMMARY_INSTEAD_OF_ANSWERS);
+    assert.match(parsed.errors[0].message,/每人一行的原始答卷/);
+    assert.throws(()=>mergeCsvTexts([survey,file]),/第 2 份.*每人一行的原始答卷/);
+    assert.throws(()=>mergeCsvTexts([file,survey]),/第 1 份.*每人一行的原始答卷/);
+  }
+  assert.ok(parseCsvText(survey,REQUIRED_COLUMNS).ok);
+  assert.ok(parseCsvText(legacy,['题目','人数']).ok);
+});
+check('一般缺列错误只列缺少的字段一次', () => {
+  const parsed=parseCsvText('标题,描述\n甲,乙',REQUIRED_COLUMNS);
+  assert.equal(parsed.errors[0].code,CSV_ERROR.MISSING_COLUMNS);
+  for(const field of REQUIRED_COLUMNS)assert.equal(parsed.errors[0].message.split(field).length,2);
 });
 check('UTF-8与UTF-8 BOM返回相同中文，且支持有偏移的字节视图', () => {
   const text='深夜出没地,期末生存方式\r\n宿舍床上,死磕课本';

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MATRIX_VERSION, QUESTIONS, isKnownOption } from '../lib/surveySchema.js';
 import { AnswerReview } from './CircleAnswers.jsx';
 import { clearSurveyDraft } from '../lib/surveyDraft.js';
@@ -6,12 +6,16 @@ import './circles.css';
 import './circle-guidance.css';
 const time = value => new Date(value).toLocaleString('zh-CN', { hour12: false });
 
-export function CircleSubmission({ account, context, answers, onBack }) {
+export function CircleSubmission({ account, context, answers, onBack, onStatusChange }) {
   const [agreed, setAgreed] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(''), [saved, setSaved] = useState(null);
   const submitting = useRef(false);
   const validIdentity = account.user?.id === context.userId;
   const completed = QUESTIONS.filter(q => isKnownOption(q.field, answers?.[q.field])).length;
   const complete = completed === QUESTIONS.length;
+  const phase = saved ? 'saved' : error ? 'uncertain' : busy ? 'sending' : 'review';
+  useEffect(() => {
+    if (validIdentity) onStatusChange?.({ circle: context, phase });
+  }, [validIdentity, onStatusChange, context, phase]);
 
   async function submit() {
     if (submitting.current || !agreed || !validIdentity || !complete || saved) return;

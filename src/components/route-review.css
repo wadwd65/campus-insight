@@ -1,0 +1,4 @@
+.review-difference{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#526d61;font-size:12px;margin:8px 0 10px}
+.review-difference button{cursor:pointer;border:1px solid #b9cabc;border-radius:5px;padding:7px 10px;font-size:13px;line-height:1.5;color:#134b41;background:#f5f8ee}
+.review-difference button:is(:focus-visible,:hover,[aria-current]){background:#184f44;color:#fffdf4}
+@media(max-width:520px){.review-difference{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.review-difference button{min-height:40px;flex-shrink:0}}

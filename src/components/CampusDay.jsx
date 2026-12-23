@@ -1,3 +1,7 @@
+import { RouteVisit } from './CampusMemory.jsx';
+import { visitRoute } from '../lib/campusVisits.js';
+import {readSurveyDraft} from '../lib/surveyDraft.js';
+import {dayAnswerStatus} from '../lib/daySurveyBridge.js';
 import {buildDaySurveyBridge} from '../lib/daySurveyBridge.js';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {DAY_EVENT,readDay,dayView,saveDay,chooseDay,continueDay,rewindDay,newDay,placeName,dayCaption,dayText} from '../lib/campusDay.js';
@@ -23,6 +27,13 @@ export default function CampusDay({scope='guest',onExit,onComplete,onGoQuiz}){
  useEffect(()=>{if(confirm){confirmHeading.current?.focus();confirmHeading.current?.scrollIntoView({block:'center',behavior:'instant'});}},[confirm]);
  function commit(next){setProgress(next);setSelected(null);setInspect(null);setConfirm(null);setNote('');setAvailable(saveDay(dayStorage(),scope,next));window.dispatchEvent(new Event(DAY_EVENT));}
  function choose(id){if(view.pending||view.complete)return;const choice=view.task.choices.find(c=>c.id===id&&c.available);if(!choice)return;setSelected(choice);setInspect(choice.place);setNote('');}
+ useEffect(()=>{
+  if(!selected)return;
+  const footer=heading.current?.closest('article')?.querySelector('.day-action-footer');
+  if(footer && footer.getBoundingClientRect().bottom>window.innerHeight){
+   footer.scrollIntoView({block:'nearest',behavior:moving?'smooth':'instant'});
+  }
+ },[selected]);
  function depart(){if(!selected)return;try{commit(chooseDay(progress,selected.id));}catch{setNote('这个决定暂时不能执行，请选另一种方案。');}}
  function rewind(index){setConfirm({kind:'rewind',index});}
  function applyConfirm(){if(confirm.kind==='rewind')commit(rewindDay(progress,confirm.index));else commit(newDay(1-progress.variant));}
@@ -36,11 +47,12 @@ export default function CampusDay({scope='guest',onExit,onComplete,onGoQuiz}){
  }
  const returnToMap=<button type="button" className="day-show-map" onClick={()=>{mapColumn.current?.scrollIntoView({block:'start',behavior:'instant'});mapColumn.current?.focus({preventScroll:true});}}>查看地图 · 当前在{placeName(view.place)} <span aria-hidden="true">↑</span></button>;
  const selectedChoices=inspect&&!selected?view.task?.choices.filter(choice=>choice.place===inspect):null;
- return <section className={`campus-day ${rain?'has-rain':''}`} aria-label="在校园地图里做十个决定"><header className="day-heading"><div><span>SCENARIO QUESTIONNAIRE / 在地图中选择，带回问卷核对</span><h1>把这一天，走成你的样子。</h1><p>十个决定，真的改变去处、资源和后续事件。游戏行动会带出问卷建议，核对后生成个人报告。没有标准路线。</p></div><button type="button" className="story-text-button" onClick={onExit}>先存着，回首页 ↗</button></header>
+ return <section className={`campus-day ${rain?'has-rain':''}`} aria-label="在校园地图里做十个决定"><header className="day-heading"><div><span>校园一天</span><h1>把这一天，走成你的样子。</h1><p>在地图上选去处，做十个决定。部分行动会给出建议，问卷由你确认。</p></div><button type="button" className="story-text-button" onClick={onExit}>先存着，回首页 ↗</button></header>
   <div className="day-status-bar"><span>{progress.variant===0?'今日剧本 · 午后阵雨':'今日剧本 · 晴天留白'}</span><b>{view.complete?'10个决定，已收好':`第 ${progress.history.length+(view.pending?0:1)} / 10 个决定`}</b><span role="status">{!available?'本机暂时不能存档；离开可能丢失。':loaded.recovered&&!progress.history.length?'旧存档无法读取，已安全回到开场。':'本机自动存档 · 随时能接着走'}</span></div>
   <CampusDayTimeline progress={progress} view={view} onRewind={rewind}/>
   {onGoQuiz&&progress.history.length>0&&<button type="button" className="day-survey-transfer" onClick={()=>onGoQuiz(progress)}>带着已有选择，去核对校园问卷 →</button>}<div className="day-workspace"><aside className="day-map-column" ref={mapColumn} tabIndex={-1}><Stats view={view}/><CampusDayMap view={view} weather={rain?'rain':'clear'} selected={selected} onPlace={inspectPlace} moving={moving}/><Bag view={view}/></aside>
-  <div className="day-decision-column">{view.complete?<article className="day-finale"><span className="day-time">22:15 / DAY COMPLETE</span>{returnToMap}<h2 ref={heading} tabIndex={-1}>{dayCaption(progress)}</h2><p>九次行动已经连成路线。第十个决定，把「{placeName(view.keepsake)}」留下作封面。</p><div className="day-keepsake"><span aria-hidden="true">✦</span><div><small>今天的纪念章</small><b>{placeName(view.keepsake)}</b></div></div><p>想试另一种过法？下方可挑一个早先的决定重走；后面的资源和遭遇会重新计算。</p><button type="button" className="day-confirm" onClick={()=>onComplete(progress)}>收好路线，看看这一天 →</button><button type="button" className="story-text-button" onClick={()=>setConfirm({kind:'reset'})}>换成{progress.variant===0?'晴天':'阵雨'}，重新过一天</button></article>
+  <div className="day-decision-column">{view.complete?<article className="day-finale"><span className="day-time">22:15 / DAY COMPLETE</span>{returnToMap}<h2 ref={heading} tabIndex={-1}>{dayCaption(progress)}</h2><p>九次行动已经连成路线。第十个决定，把「{placeName(view.keepsake)}」留下作封面。</p><div className="day-keepsake"><span aria-hidden="true">✦</span><div><small>今天的纪念章</small><b>{placeName(view.keepsake)}</b></div></div><RouteVisit route={visitRoute(view.visits.map(v=>v.place),view.keepsake)} origin="再走一段" back="回到校园一天" />
+    <p>可以回到下方任意一站，试试另一条路。</p><button type="button" className="day-confirm" onClick={()=>onComplete(progress)}>收好路线，看看这一天 →</button><button type="button" className="story-text-button" onClick={()=>setConfirm({kind:'reset'})}>换成{progress.variant===0?'晴天':'阵雨'}，重新过一天</button></article>
    :view.pending?<article className="day-consequence"><span className="day-time">{view.last.task.time} / 已到达{placeName(view.place)}</span>{returnToMap}<h2 ref={heading} tabIndex={-1}>{view.last.choice.label}</h2><p>{view.last.choice.reply}</p><DaySurveyImpact progress={progress}/><div className="day-aftermath"><b>地图已更新</b><span>现在在{placeName(view.place)} · 精力{view.energy}/5 · 还剩{view.coins}枚餐券</span></div><button type="button" className="day-confirm" onClick={()=>commit(continueDay(progress))}>接着走 · {view.task.time} →</button><button type="button" className="story-text-button" onClick={()=>rewind(progress.history.length-1)}>刚才选错了，退回这个决定</button></article>
    :<article className={`day-question kind-${view.task.kind}`}><div className="day-question-meta"><span className="day-time">{view.task.time} / 决定 {progress.history.length+1}</span><span>{view.task.kind==='memory'?'回看地图':'当前位置 · '+placeName(view.place)}</span></div>{returnToMap}<h2 ref={heading} tabIndex={-1}>{view.task.title}</h2><p>{view.task.text}</p><div className="day-action-cards" aria-label="现在可以做的决定">{view.task.choices.map((choice,index)=><button type="button" key={choice.id} data-day-choice={choice.id} aria-pressed={selected?.id===choice.id} disabled={!choice.available} className={`${selected?.id===choice.id?'is-selected':''} ${selectedChoices?.some(c=>c.id===choice.id)?'is-inspected':''}`} onClick={()=>choose(choice.id)}><span className="day-action-top"><i aria-hidden="true">{String(index+1).padStart(2,'0')}</i><b>{choice.label}</b><em>{selected?.id===choice.id?'✓':'↗'}</em></span><span>{choice.available?choice.line:choice.locked}</span><small>{placeName(choice.place)}{choice.energy?` · 精力${choice.energy>0?'+':''}${choice.energy}`:''}{choice.coins?` · 餐券${choice.coins}`:''}</small></button>)}</div>{selected&&<DaySurveyImpact progress={chooseDay(progress,selected.id)} preview/>}<div className="day-action-footer"><div className="day-selection" role="status">{note||(!selected?'先选地图上的地点或行动卡，确认后才出发。':view.task.kind==='memory'?`准备把${placeName(selected.place)}留作封面，不增加虚构行程。`:`准备前往${placeName(selected.place)}。虚线预览已出现，确认才会出发。`)}</div><button type="button" className="day-confirm" disabled={!selected} onClick={depart}>{view.task.kind==='memory'?'盖上纪念章，收好这一天':selected?'就这样，'+selected.label:'选好去处，再出发'} <span aria-hidden="true">→</span></button></div></article>}
   </div></div>
@@ -54,18 +66,22 @@ function DaySurveyImpact({progress,preview=false}) {
  if(!links.length)return null;
  return <aside className="day-survey-impact" aria-label="这次行动会怎样影响问卷"><b>{preview?'确认这个选择后，将带入问卷':'这次选择已关联问卷'}</b>{links.map(link=><p key={link.id}><span>{link.field}</span>{link.value?`建议「${link.value}」`:'需要你补充真实情况'}</p>)}<small>最终答案可在问卷里核对和修改。</small></aside>;
 }
-export function CampusDayResult({progress,onBack,onGoQuiz}){
+export function CampusDayResult({progress,onBack,onGoQuiz,answers,scope=''}){
  const view=dayView(progress),[saved,setSaved]=useState(false);
  if(!view.complete)return null;
  const bridge=buildDaySurveyBridge(progress);
+ const draft=readSurveyDraft(undefined,scope)?.answers;
+ const chosen=draft && Object.keys(draft).length ? draft : (answers || {});
+ const summary=dayAnswerStatus(bridge,chosen);
  return <section className="day-result" aria-label="这次校园一天的路线回顾">
   <span className="day-time">ONE DAY / 10 DECISIONS</span>
   <h1>{dayCaption(progress)}</h1>
   <p>十个决定连成了现在这张路线图，每一站都能回看，也能回去改走另一条路。</p>
   <div className="day-next-step">
-   <div><small>下一步 / 回到真实的你</small><h2>把这一天，带回校园问卷。</h2><p>已带出 {bridge.suggestedCount} 题建议，另 {10-bridge.suggestedCount} 题待补充。每一题都由你核对，生成自己的个人档案。</p></div>
+   <div><small>下一步 / 回到真实的你</small><h2>把这一天，带回校园问卷。</h2><p>{summary}</p></div>
    <button type="button" className="day-confirm" onClick={onGoQuiz}>带入这些选择，核对问卷并生成个人档案 ↗</button>
   </div>
+  <RouteVisit route={visitRoute(view.visits.map(v=>v.place),view.keepsake)} origin="今天的纪念章" back="回到路线回顾" />
   <CampusDayMap view={view}/><Stats view={view}/><Bag view={view}/>
   <div className="day-result-actions">
    <button type="button" onClick={onBack}>回到地图，改一个决定 →</button>

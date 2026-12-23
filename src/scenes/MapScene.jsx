@@ -1,3 +1,4 @@
+import { campusUrl } from '../lib/siteNavigation.js';
 import {cleanStoryReflection,storyEpisode} from '../lib/campusStory.js';
 /**
  * 行动地图 —— 方向 6 的「采集界面」本体。
@@ -424,7 +425,7 @@ export default function MapScene({ onGoReport, onGoQuiz, onUpload, onGoEntry, gu
 
             {/* 独立加载 3D 导览，主页面不引入引擎或模型；正常 build 会生成全部静态文件。 */}
             <a
-              href={`${import.meta.env.BASE_URL}map/校园地图-3D实景.html`}
+              href={campusUrl(import.meta.env.BASE_URL)}
               target="_blank"
               rel="noopener noreferrer"
               className="desktop-3d-link term-mono block w-full text-center text-[11px] py-2 tracking-[0.12em]"

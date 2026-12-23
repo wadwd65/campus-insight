@@ -128,14 +128,87 @@ try {
   await waitFor(() => query('.landing-action-primary'));
   assert.equal(query('.campus-companion').classList.contains('is-folded'), false, '经过答题、报告和地图后，回首页仍展开小人');
   await click(query('[aria-label="收起同行小人"]'));
-  await click(query('.landing-action-primary'));
+  assert.equal(query('.landing-action-primary'),query('.landing-saved-report'),'回访优先展示上一次档案');
+  await click(button('重新填写十题'));
   await waitFor(() => query('.quiz-options'));
   await click(button('稍后填写，回到首页'));
   await waitFor(() => query('.landing-action-primary'));
-  assert.equal(query('.campus-companion').classList.contains('is-folded'), true, '手动收起后，往返页面不擅自展开');
+  assert.ok(query('.landing-pet-dock .pet-docked'), '手动收起后，回到首页从页头打开，浮层不挡内容');
   await click(button('打开同行小人'));
   assert.equal(query('.campus-companion').classList.contains('is-folded'), false, '手动再次展开仍可用');
   await act(async () => { restoredRoot.unmount(); });
+  // Each scenario runs in an empty guest tab. Use the real star buttons, not
+  // a synthetic final report, so navigation and confirmation stay in sync.
+  async function newGuest() {
+    win.sessionStorage.clear();
+    win.localStorage.clear();
+    win.sessionStorage.setItem('campus:intro-seen', '1');
+    win.history.replaceState(null, '', '/');
+    const guest = createRoot(doc.getElementById('root'));
+    await act(async () => { guest.render(createElement(App)); });
+    await waitFor(() => query('.landing-action-primary'));
+    return guest;
+  }
+  const star = n => query(`.choice-weave--survey [role="button"][aria-label^="第 ${n} 题 "]`);
+  async function jump(n) {
+    await act(async () => { star(n).dispatchEvent(new win.MouseEvent('click', { bubbles: true })); });
+  }
+  const chooseB = () => click(doc.querySelectorAll('.quiz-options button')[1]);
+  const fillUntil = async n => {
+    for (let i = 0; i < n; i++) {
+      await chooseB();
+      if (i + 1 < n) await click(query('.survey-next'));
+    }
+  };
+  const sparseGuest = await newGuest();
+  await click(query('.landing-action-primary'));
+  await waitFor(() => star(10));
+  await jump(10);
+  await chooseB();
+  assert.equal(query('.survey-progress-track').getAttribute('aria-valuenow'), '1');
+  assert.match(query('.choice-weave-counter').textContent, /1 \/ 10/);
+  assert.match(query('.survey-next').textContent, /还差 9 题，去补第 1 题/);
+  assert.equal(readSurveyReport(), null);
+  await click(button('稍后填写，回到首页'));
+  await click(query('.landing-action-primary'));
+  await waitFor(() => star(10));
+  assert.equal(readSurveyDraft().index, 0);
+  assert.match(star(10).getAttribute('aria-label'), /已选 宿舍的那群人/);
+  await fillUntil(9);
+  assert.match(query('.quiz-step-meta').textContent, /第 9 题/);
+  await click(button('查看我的报告'));
+  await waitFor(() => query('.report-next-step'));
+  assert.equal(readSurveyReport()['毕业最想带走'], '宿舍的那群人');
+  assert.equal(readSurveyDraft(), null);
+  await act(async () => { sparseGuest.unmount(); });
+
+  const dayGuest = await newGuest();
+  await click(query('.landing-game-survey'));
+  await waitFor(() => button('去教室提前到，坐前排'));
+  await click(button('去教室提前到，坐前排'));
+  await click(query('.day-confirm'));
+  await waitFor(() => button('带着已有选择，去核对校园问卷'));
+  await click(button('带着已有选择，去核对校园问卷'));
+  await waitFor(() => star(1));
+  assert.match(star(1).getAttribute('aria-label'), /待核对/);
+  assert.equal(query('.survey-next').disabled, true);
+  assert.deepEqual(readSurveyDraft().answers, {});
+  await jump(2);
+  await fillUntil(9);
+  assert.match(query('.choice-weave-counter').textContent, /9 \/ 10/);
+  assert.match(query('.survey-next').textContent, /去核对第 1 题/);
+  await click(query('.survey-next'));
+  assert.equal(readSurveyReport(), null, '第 1 题未经确认，不得作为个人回答出现');
+  assert.match(query('.survey-day-link').textContent, /来自第 1 个游戏选择/);
+  await click(button('采用这次游戏带来的回答'));
+  assert.match(query('.choice-weave-counter').textContent, /十择合环/);
+  await click(button('查看我的报告'));
+  await waitFor(() => query('.day-survey-connection'));
+  assert.equal(readSurveyReport()['早八到教室'], '提前十分钟到，坐前排');
+  assert.match(query('.day-survey-connection').textContent, /回答与建议一致/);
+  await act(async () => { dayGuest.unmount(); });
+  process.stdout.write('星盘跳题、乱序草稿恢复、补齐后直接出报告、待核对建议拦截与主动采用：通过\n');
+
   // Reachable but unconfigured authentication must recover after a retry.
   accountScenario = 'configuration';
   win.location.hash = '#/circles';

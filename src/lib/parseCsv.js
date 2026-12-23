@@ -14,11 +14,19 @@
 import Papa from 'papaparse';
 import { normalizeHeader, normalizeCell } from './text.js';
 
+// 识别新旧版统计表的共同表头，用户重命名或重新排列列序也能识别。
+export const DISTRIBUTION_FIELDS = ['题目', '选项', '人数', '占比（%）', '本题有效作答数'];
+export const DISTRIBUTION_HINT = '这份 CSV 只汇总各选项的人数和占比。请改用每人一行的原始答卷，或直接选择同学导出的个人档案 CSV。';
+export function isDistributionHeader(columns) {
+  return DISTRIBUTION_FIELDS.every((name) => columns.includes(name));
+}
+
 /** 错误码集中列出，界面按码决定怎么提示，不用去匹配文案。 */
 export const CSV_ERROR = {
   EMPTY_FILE: 'EMPTY_FILE',
   NO_HEADER: 'NO_HEADER',
   MISSING_COLUMNS: 'MISSING_COLUMNS',
+  SUMMARY_INSTEAD_OF_ANSWERS: 'SUMMARY_INSTEAD_OF_ANSWERS',
   NO_DATA_ROWS: 'NO_DATA_ROWS',
   MALFORMED: 'MALFORMED',
 };
@@ -54,10 +62,13 @@ export function parseCsvText(text, requiredColumns) {
 
   // 顺序可以换，缺一个就点名说缺哪个 —— 用户才知道去改哪里。
   const missing = required.filter((c) => !columns.includes(c));
+  if (missing.length && missing.length === required.length && isDistributionHeader(columns)) {
+    return fail(CSV_ERROR.SUMMARY_INSTEAD_OF_ANSWERS, DISTRIBUTION_HINT);
+  }
   if (missing.length) {
     return fail(
       CSV_ERROR.MISSING_COLUMNS,
-      `缺少必需的列：${missing.join('、')}。需要这 ${required.length} 列：${required.join('、')}（顺序可以不同）`,
+      `表头缺少 ${missing.length} 列：${missing.join('、')}。补齐后再导入，列的顺序不限。`,
     );
   }
 

@@ -1,10 +1,15 @@
 node_modules
 .campus-runtime
-dist
+# deploy/Dockerfile.runtime copies the prebuilt dist/ from the same context.
+.vite-cache
 .git
 .env*
+**/.env*
 !.env.example
+.npmrc
+**/.npmrc
 .campus-data
+**/.campus-data
 **/*.sqlite*
 **/setup-key.txt
 .shots-before

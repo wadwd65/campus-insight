@@ -27,7 +27,15 @@ check('恢复进度与已选答案',()=>{
 check('损坏的草稿不阻塞作答',()=>{storage.setItem(SURVEY_DRAFT_KEY,'{broken');assert.equal(readSurveyDraft(storage),null);});
 check('旧契约版本不误用',()=>{storage.setItem(SURVEY_DRAFT_KEY,JSON.stringify({version:MATRIX_VERSION-1,index:2,answers}));assert.equal(readSurveyDraft(storage),null);});
 check('越界进度不导致白屏',()=>{saveSurveyDraft(99,answers,storage);assert.equal(readSurveyDraft(storage),null);});
-check('缺少前题答案不允许跳题',()=>{saveSurveyDraft(2,{},storage);assert.equal(readSurveyDraft(storage),null);});
+check('仅有题号而没有任何有效答案时不虚构进度',()=>{saveSurveyDraft(2,{},storage);assert.equal(readSurveyDraft(storage),null);});
+check('乱序答题只定位第一道漏题，后面的合法回答完整保留',()=>{
+  const last=QUESTIONS.at(-1), partial={...answers,[last.field]:last.options[1].text};
+  for(const scope of ['', 'user:class']) {
+    saveSurveyDraft(9,partial,storage,scope);
+    assert.deepEqual(readSurveyDraft(storage,scope),{index:2,answers:partial});
+    clearSurveyDraft(storage,scope);
+  }
+});
 check('未知选项不会写入报告',()=>{saveSurveyDraft(1,{[QUESTIONS[0].field]:'不认识的答案'},storage);assert.equal(readSurveyDraft(storage),null);});
 check('额外身份字段不随草稿恢复',()=>{saveSurveyDraft(2,{...answers,email:'private@example.invalid'},storage);assert.deepEqual(readSurveyDraft(storage).answers,answers);});
 check('存储被禁用仍能正常开始',()=>{

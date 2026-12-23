@@ -9,6 +9,7 @@
  */
 
 import { ALL_ATTR_KEYS, labelOf } from './surveySchema.js';
+import { profileSources } from './profileExplanation.js';
 import { toAttributes, toPercents, withDerivedAttributes } from './matrix.js';
 
 /**
@@ -172,27 +173,27 @@ export function moodCurveOf(pct) {
  *    它不报错、不崩溃，只是安静地难看。自检里有对应的覆盖断言。
  */
 export const FACT_COPY = {
-  academic: ['你的书桌像有结界，坐下就能学进去', '书本对你更像一份待办清单，而不是一种生活'],
-  social: ['你是那种能把食堂坐成客厅的人', '你的社交电量充得慢，但用得住'],
-  sport: ['身体是你最信得过的伙伴', '你和操场的关系，长期停留在路过'],
-  food: ['你对吃的判断力，明显高于大多数人', '吃饭对你是续航，不是享受'],
-  night: ['深夜才是你的主场，白天只是过场', '你的作息忠诚于太阳，这很少见'],
-  plan: ['你的事大多在计划内发生', '计划是拿来改的 —— 这是你的哲学'],
-  novelty: ['你对新东西的胃口很大，从不嫌多', '你更愿意把熟悉的事做到熟透'],
-  resilience: ['你扛得住，而且恢复得快', '压力在你身上留的痕迹比一般人深'],
-  buddhist: ['你不太跟事情较劲，睡得着，也放得下', '你对自己有要求，松不太下来'],
+  academic: ['哪一次复习，让你觉得自己终于弄懂了？', '最近有哪件事，比课本更能让你忘了时间？'],
+  social: ['如果今晚能再约一次，你想和谁坐一桌？', '你喜欢一个人走走，还是约一两个熟人？'],
+  sport: ['你最喜欢运动中的哪一刻？', '这一项也受其他选择影响。下次有空，你想去哪里活动一下？'],
+  food: ['有没有一道菜，让你愿意穿过半个校园？', '忙起来的时候，你通常怎样安排一顿饭？'],
+  night: ['到了夜里，你最想把哪段时间留给自己？', '如果能留一段清静的时间，你会选清晨还是傍晚？'],
+  plan: ['最近哪件事，提前想一步确实省了心？', '下周有哪一天，你想特意留白？'],
+  novelty: ['下一次路过社团摊位，哪件没试过的事会让你停下来？', '哪个熟悉的角落，值得你再去一次？'],
+  resilience: ['上次遇到麻烦，哪件小事让你缓了过来？', '碰上不顺心的事，你愿意找谁聊聊？'],
+  buddhist: ['最近有没有一件事，放一放反而想通了？', '这周想给自己留一段不用赶时间的午后吗？'],
 };
 
 /** 极端维度的「称号」，用于报告标题。键的覆盖要求同上。 */
 export const TITLES = {
   academic: ['图书馆常驻民', '自习室里的过路人'],
   social: ['食堂客厅的主人', '安静但绝对可靠'],
-  sport: ['操场的钉子户', '电梯的忠实用户'],
-  food: ['深夜食堂的神秘部员', '吃饭只为了续航'],
+  sport: ['操场的钉子户', '看台上的观察员'],
+  food: ['深夜食堂的神秘部员', '饭点随行客'],
   night: ['凌晨三点的守夜人', '和太阳同一作息的人'],
   plan: ['按表推进的人', '见招拆招的选手'],
   novelty: ['什么都想试一次的人', '认定一件事就一直做'],
-  resilience: ['扛得住的那种人', '容易被压力留下痕迹'],
+  resilience: ['扛得住的那种人', '雨天慢行者'],
   buddhist: ['真·随遇而安的人', '对自己有要求的人'],
 };
 
@@ -203,7 +204,8 @@ export const TITLES = {
  * 方向相反才会形成反差句 ——「最爱吃宵夜」里「最不熬夜」的那个 3%，
  * 这种句子才让人想转发。
  */
-export function factsOf(pct) {
+export function factsOf(pct, answers = null) {
+  const sources = answers ? profileSources(answers) : [];
   const ranked = ALL_ATTR_KEYS.map((key) => ({ key, pct: pct[key], dev: pct[key] - 50 })).sort(
     (a, b) => Math.abs(b.dev) - Math.abs(a.dev),
   );
@@ -215,28 +217,31 @@ export function factsOf(pct) {
 
   return {
     title: TITLES[first.key]?.[first.dev >= 0 ? 0 : 1] ?? '独特的那一个',
-    lines: [describe(first), describe(opposite)].filter(Boolean),
+    lines: [describe(first, sources), describe(opposite, sources)].filter(Boolean),
   };
 }
 
-function describe(item) {
+// Prefer a directly relevant, validated choice. The associated delta can
+// point against the combined trend, so keep the example and rank distinct.
+const RELATED_QUESTION = {
+  academic: 'Q2', social: 'Q4', sport: 'Q8', food: 'Q3',
+  night: 'Q1', plan: 'Q7', novelty: 'Q4', resilience: 'Q9',
+};
+
+function describe(item, sources) {
   if (!item) return null;
   const { key, pct, dev: d } = item;
   const high = d >= 0;
   const label = labelOf(key);
-  const copy = FACT_COPY[key]?.[high ? 0 : 1] ?? '';
-  // 低值不写「只有 X% 的人比你更低」—— 那句话读者要绕一圈才明白，
-  // 直接说「低于 X% 的大学生」，一眼就懂，也避免 2% 这种小数字看着像笔误
-  return {
-    key,
-    label,
-    pct,
-    high,
-    copy,
-    // text 是整句，供纯文本场景用（自检输出、导出报告、喂给大模型的摘要）。
-    // 界面**不要**去解析这句话，它只是这句话的一种渲染结果。
-    text: `在「${label}」上，你${high ? '超过' : '低于'} ${high ? pct : 100 - pct}% 的模拟基准记录 —— ${copy}`,
-  };
+  const influences = sources.filter(s => s.delta[key] !== 0);
+  const example = influences.find(s => s.id === RELATED_QUESTION[key])
+    ?? influences.sort((a, b) => Math.abs(b.delta[key]) - Math.abs(a.delta[key]))[0];
+  const evidence = example ? `「${example.field}」这题，你选了「${example.label}」。` : '';
+  const rank = `「${label}」在模拟基准中位于第 ${pct} 百分位`;
+  const copy = Math.abs(d) < 10
+    ? '这一项靠近中间。单看一次选择，很难说清平时的节奏。'
+    : FACT_COPY[key][high ? 0 : 1];
+  return { key, label, pct, high, evidence, rank, copy, text: `${evidence}${rank}。${copy}` };
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -287,6 +292,6 @@ export function buildReportFromPercents(percents, extra = {}) {
     radar: radarOf(percents),
     timeSplit: timeSplitOf(percents),
     moodCurve: moodCurveOf(percents),
-    facts: factsOf(percents),
+    facts: factsOf(percents, extra.answers),
   };
 }

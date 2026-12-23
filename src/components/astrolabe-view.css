@@ -1,0 +1,89 @@
+/* The chart, readout and scrollable details occupy separate grid tracks.
+   Keep the theme control in a corner of the chart, below the return button. */
+.astro-obs-modal[role="dialog"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overscroll-behavior: contain;
+}
+.astro-obs-viewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.astro-obs-viewport .astro-obs-bg-stage .astro-tune-wrap {
+  top: 10px;
+  right: 14px;
+  max-height: calc(100% - 18px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.astro-obs-viewport .astro-tune-toggle { flex: none; }
+.astro-readout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px clamp(14px, 3.2vw, 34px);
+  font-size: 13px;
+  line-height: 1.5;
+  border-top: 1px solid rgba(83,131,133,.2);
+}
+.astro-readout span { flex: 1; }
+.astro-readout button {
+  padding: 7px 10px;
+  border: 1px solid rgba(105,147,145,.56);
+  border-radius: 5px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(98,170,152,.10);
+  cursor: pointer;
+}
+.astro-obs-modal .astro-obs-deck[hidden] { display: none; }
+.astro-obs-modal .astro-obs-deck {
+  overscroll-behavior: contain;
+  max-height: min(33vh, 292px);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.astro-obs-modal .astro-obs-card { min-width: 0; }
+.astro-obs-modal .astro-obs-feed { font-size: 12px; gap: 6px; }
+.astro-obs-modal .astro-obs-feed-row { grid-template-columns: 18px minmax(0, 1fr); }
+.astro-obs-modal .astro-obs-feed-row span { white-space: normal; overflow-wrap: anywhere; }
+.astro-obs-modal .astro-obs-feed-row b { font-weight: 600; }
+.astro-obs-feed-row[aria-current="true"] { background: rgba(212,159,83,.16); }
+.astro-obs-modal .astro-obs-card-head { flex-wrap: wrap; gap: 4px; }
+.astro-obs-modal .astro-obs-card-head span { font-size: 12px; }
+.astro-obs-modal .astro-obs-card-head small { font-size: 11px; }
+
+@media (max-width: 900px) {
+  .astro-obs-modal .astro-obs-kpis,
+  .astro-obs-modal .astro-obs-brand span { display: none; }
+  .astro-obs-modal .astro-obs-header {
+    padding: 9px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .astro-obs-modal .astro-obs-brand strong { font-size: 13px; letter-spacing: 0; }
+  .astro-obs-modal .astro-obs-actions { gap: 4px; flex-shrink: 0; }
+  .astro-obs-modal .astro-obs-actions button,
+  .astro-readout button { font-size: 12px; padding: 6px 9px; min-height: 42px; }
+  .astro-readout { font-size: 12px; min-height: 58px; padding: 6px 12px; gap: 6px; }
+  .astro-obs-modal .astro-obs-deck { max-height: 32dvh; gap: 22px; padding-inline: 16px; }
+  .astro-obs-modal .astro-obs-bar-row,
+  .astro-obs-modal .astro-obs-feed,
+  .astro-obs-modal .astro-obs-note { font-size: 13px; }
+  .astro-obs-modal .astro-obs-card-head span { font-size: 14px; }
+  .astro-obs-modal .astro-obs-card-head small { font-size: 12px; }
+  .astro-obs-modal .astro-obs-bars { gap: 7px; }
+}
+@media (max-width: 379px) {
+  .astro-obs-modal .astro-obs-pulse-btn { display: none; }
+}
+@media (max-height: 540px) {
+  .astro-obs-modal .astro-obs-kpis,
+  .astro-obs-modal .astro-obs-brand span { display: none; }
+  .astro-obs-modal .astro-obs-header { padding-block: 4px; }
+  .astro-obs-modal .astro-obs-deck { max-height: 26dvh; }
+  .astro-readout { padding-block: 2px; min-height: 46px; }
+}

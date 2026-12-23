@@ -132,7 +132,7 @@ export default function EntryDock({ onGoQuiz, onUpload, onGoReport, canReport })
       <DockItem
         no="02"
         title={`答 ${QUESTIONS.length} 道题`}
-        desc="不想走路就直接答题，约 1 分钟，一步到位"
+        desc="十道校园日常题，约 3–5 分钟，可暂停"
         meta="答案同样写进这本账（会覆盖当前轨迹）"
         onClick={onGoQuiz}
         cta

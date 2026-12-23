@@ -1,9 +1,8 @@
 /**
  * 雷达图 —— 大学生活者画像，五轴。
  *
- * 数值是百分位，所以轴上不需要任何说明：「学术力 82」自己就说明了
- * 「你超过了 82% 的大学生」。这是把归一化选成分位数换来的好处 ——
- * 换成 min-max，这里就得再配一段图例去解释分数的含义。
+ * 数值表示相对模拟基准的百分位。并列取中点且两端夹取，
+ * 因此图例和浮层都不能把轴值改写成严格高于多少人的百分比。
  *
  * 两个入口共用这个组件，只差一个 `compare`：
  *   快入口       —— 一条线（"你的画像"），锚点是人本身
@@ -94,7 +93,7 @@ export default function RadarChart({ data, compare = null, name = '你的画像'
       series,
       media: [{
         query: { maxWidth: 350 },
-        option: { radar: { radius: '52%', nameGap: 8, axisName: { ...AXIS_LABEL_STYLE, fontSize: 11, width: 44, overflow: 'break' } } },
+        option: { radar: { radius: '52%', axisNameGap: 8, axisName: { ...AXIS_LABEL_STYLE, fontSize: 11, width: 44, overflow: 'break' } } },
       }],
     };
   }, [data, compare, name]);

@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { invitationEntry } from '../src/lib/siteNavigation.js';
 import { compareBuildInputs } from './build-inputs.mjs';
 
 const input = process.argv[2];
@@ -7,8 +8,11 @@ if (!input) { console.error('用法：npm run verify:live -- https://你的网�
 const base = new URL(input);
 if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password) throw new Error('请提供不带账号密码的网站地址');
 const expected = JSON.parse(await fs.readFile(new URL('../dist/build-edition.json', import.meta.url), 'utf8'));
+const publicEntry = new URL(invitationEntry(base.href));
 async function get(route) {
-  const url = new URL(route, base.origin); url.searchParams.set('build_check', String(Date.now()));
+  const url = new URL(route, base.origin);
+  url.search = publicEntry.search;
+  url.searchParams.set('build_check', String(Date.now()));
   const response = await fetch(url, { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`${route} 返回 ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
@@ -29,7 +33,13 @@ if (expected.build.inputsManifest) {
 // its own declared artifacts rather than pinning this machine's Vite hashes.
 const artifacts = actual.build.artifacts;
 const campusPath = '/map/校园地图-3D实景.html';
-if (!Array.isArray(artifacts) || !artifacts.length || artifacts.length > 128 || !artifacts.some(file => file.path === '/index.html') || !artifacts.some(file => file.path === campusPath) || !artifacts.every(file => (file.path === '/index.html' || file.path === campusPath || /^\/assets\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(file.path)) && /^[a-f0-9]{64}$/.test(file.sha256))) throw new Error('线上构建资源清单无效（需包含实际3D入口）');
+const photos = expected.build.artifacts.filter(file => /^\/art\/memory\/[a-z0-9-]+\.jpg$/.test(file.path));
+if (!Array.isArray(artifacts) || !artifacts.length || artifacts.length > 128 || !artifacts.some(file => file.path === '/index.html') || !artifacts.some(file => file.path === campusPath) || !artifacts.every(file => (file.path === '/index.html' || file.path === campusPath || photos.some(photo=>photo.path===file.path) || /^\/assets\/[A-Za-z0-9_.-]+\.(?:js|css)$/.test(file.path)) && /^[a-f0-9]{64}$/.test(file.sha256))) throw new Error('线上构建资源清单无效（需包含实际3D入口）');
+for (const photo of photos) {
+  if (!artifacts.some(file=>file.path===photo.path && file.sha256===photo.sha256)) {
+    throw new Error('缺少当前版本校园留影 ' + photo.path);
+  }
+}
 const homepage = await get('/');
 const referenced = [...homepage.toString().matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map(match => match[1]);
 if (!referenced.some(file => file.endsWith('.js')) || referenced.some(file => !artifacts.some(artifact => artifact.path === file))) throw new Error('首页引用的资源未包含在本次构建清单中');
