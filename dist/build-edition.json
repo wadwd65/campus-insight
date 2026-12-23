@@ -1,27 +1,83 @@
 {
   "edition": "B",
-  "version": "v53.3",
+  "version": "v54.4",
   "theme": "校园行迹",
   "matrixVersion": 1,
-  "date": "2026-11-11",
-  "change": "固定Tailwind扫描业务源码与入口；构建输出逐文件输入摘要用于定位部署残留；保留严格版本校验和原账号数据；交付修订：增加免管理员一键安装、校验便携运行时和源码复建入口，业务界面不变",
-  "base": "v53.2",
-  "deliveryRevision": "2026-11-12",
+  "date": "2026-12-20",
+  "change": "校园一天、报告、行动账本和故事取景联动，新增六个漫游落点及对应留影。补齐回访回答、交卷状态和汇总数据来源。",
+  "base": "v54.3",
+  "deliveryRevision": "2026-12-20",
+  "mapVersion": "v38.1",
   "build": {
-    "sourceCommit": "721f631433c195ed5c8e9632144efa4dc41eae8b",
+    "sourceCommit": "b2bad6a26e70c600a4adf430fe0191e64be5e8fd",
     "sourceDirty": false,
-    "sourceSha256": "92f8689e56702dcd880b78e1b420d5f8107bab7b473ff3cc5dfed70e4c96fbd2",
-    "builtAt": "2026-11-12T23:57:55.432Z",
+    "sourceSha256": "8506c53e459887a3d8bd1bba981e9ac5b5edd177649c78a88c859b87ee7d2fad",
+    "builtAt": "2026-12-23T03:41:53.813Z",
     "inputsManifest": {
       "path": "/build-inputs.json",
-      "sha256": "c6a3bd8393f7e693e0185aa48b6c53ca2e077576ac745b1898a427050679ca62",
-      "files": 310
+      "sha256": "0e7648fb80baeff52eb2d7a8b0a8862894873ae2a94eabbb96a782240f417445",
+      "files": 366
     },
     "artifacts": [
       {
-        "path": "/assets/CampusDay-Cacnkmr-.js",
-        "sha256": "6a9b51cc6dd414d90850571bc50e326933cfa63f1e383da0ac5c071a78a82354",
-        "bytes": 17484
+        "path": "/art/memory/apt-1.jpg",
+        "sha256": "49a8f14d4f705b2d6010c3f0e59e8fc86a6b50c9cdda32d99a266f89d6cb3733",
+        "bytes": 113694
+      },
+      {
+        "path": "/art/memory/bloom.jpg",
+        "sha256": "1d3d8b45271c714e9cfdcbedddd6361a78ef3b2db5c7b76f1cddd5aaa4d85309",
+        "bytes": 180991
+      },
+      {
+        "path": "/art/memory/canteen.jpg",
+        "sha256": "21f8305152dda4a0593ea6a8b1c3f9ca2c49958c2e174ea24dd626c375cc5832",
+        "bytes": 106765
+      },
+      {
+        "path": "/art/memory/field.jpg",
+        "sha256": "c115d7e969273e3807bc9f57e43cf4fec1e0f0e1ff0521ab8b9974c719a9fb11",
+        "bytes": 29635
+      },
+      {
+        "path": "/art/memory/gym.jpg",
+        "sha256": "75f9826fa089fe74a5a36ec7707f854c42affdafe1864ebc99a3c218da0f85e7",
+        "bytes": 32430
+      },
+      {
+        "path": "/art/memory/lab-1.jpg",
+        "sha256": "5b88d2e9a7da25d7dfc2b968d8ea7ba0c5a85de81aae9cc5e26d058272bda281",
+        "bytes": 32851
+      },
+      {
+        "path": "/art/memory/lake.jpg",
+        "sha256": "f821bc34826c5f84bcdf9218f4c47f89fd438e06f8c2d58aaa90f154dafca2b8",
+        "bytes": 33071
+      },
+      {
+        "path": "/art/memory/lib.jpg",
+        "sha256": "dad1c4593bd2d89ece5c2b27aa60d45951f44626e6cf30c553ac8b142296d2ec",
+        "bytes": 147636
+      },
+      {
+        "path": "/art/memory/market.jpg",
+        "sha256": "ee883ed2356e6cff83fb6d9180b7acf5245fbaee5bd81dd56d0c734a33482bf4",
+        "bytes": 31953
+      },
+      {
+        "path": "/art/memory/teach-1.jpg",
+        "sha256": "9154f186fa02c2bda0fc502736d1fa09654b6b7a90946fcaaefb8493113eee32",
+        "bytes": 32202
+      },
+      {
+        "path": "/art/memory/track.jpg",
+        "sha256": "f2c99b2506f2cd11ce272719f71949171dd5fbf45d5e08ed5588d710801eb7fc",
+        "bytes": 126550
+      },
+      {
+        "path": "/assets/CampusDay-CQuKRMgr.js",
+        "sha256": "e4b518a9051fafedb28d8d8e1e58782d710362dbb5cea659575925c65932969b",
+        "bytes": 17900
       },
       {
         "path": "/assets/CampusDay-_9Mtr7ln.css",
@@ -29,19 +85,19 @@
         "bytes": 16288
       },
       {
-        "path": "/assets/CampusStory-F5vZSe_j.js",
-        "sha256": "af5292bc873915ed0839d7597fabe2a9f1ecf8c42896803fe286630a063232a0",
-        "bytes": 11344
+        "path": "/assets/CampusStory-BApLFddl.js",
+        "sha256": "7331c3c5c59d481c4258f80730f855e6b8c97842b8060d31163545f132c1af48",
+        "bytes": 11812
       },
       {
-        "path": "/assets/CircleWorkspace-CMsV93v1.js",
-        "sha256": "6b0b26e3cc5a5942631cbbb0d25ae5d76d5e97a0a49c3077d8ec78ee33605954",
-        "bytes": 41969
+        "path": "/assets/CircleWorkspace-7S78mj8f.js",
+        "sha256": "fc40695c122efbc7928bb5745e14d606ef0fb758421bb5b76fd8c483e49f3b1e",
+        "bytes": 40929
       },
       {
-        "path": "/assets/CohortPage-DrfFBTrr.js",
-        "sha256": "913288d956289fcc5253a7d4fde9769581f3c15429a6feee8742bb3dc729fcb7",
-        "bytes": 18721
+        "path": "/assets/CohortPage-DgZzl1hV.js",
+        "sha256": "758d22eed0283549f3687ccad57cdcb6b0b96821660fda752097ef661bb21ffc",
+        "bytes": 19421
       },
       {
         "path": "/assets/CohortPage-M1VdDIrH.css",
@@ -49,14 +105,9 @@
         "bytes": 1277
       },
       {
-        "path": "/assets/DeploymentHelp-DYScSt-p.js",
-        "sha256": "04d1b7ce8e9afe32e0c5016661e49a2cfb65c76e2d86edbf26ef4eb34ad9f919",
-        "bytes": 6721
-      },
-      {
-        "path": "/assets/ReportView-DVzzRRjs.js",
-        "sha256": "8d8806af9bd69cfc3ed0910fdd3ac4021b15446ac6021405850a37ffbc318b8b",
-        "bytes": 48773
+        "path": "/assets/DeploymentHelp-CSAfChcY.js",
+        "sha256": "7cee61ae52a7575983db1d518fc981efe1f419c0e1a11dd899c2dce2f2472e4e",
+        "bytes": 6758
       },
       {
         "path": "/assets/ReportView-DvGBZMCt.css",
@@ -64,19 +115,29 @@
         "bytes": 4746
       },
       {
-        "path": "/assets/index-BxNZ-zIN.js",
-        "sha256": "5f65da727d1a369d10f724cc15270d614f51614aa1d2011824fd571d9d4d5d3c",
-        "bytes": 523004
+        "path": "/assets/ReportView-x5AieaE9.js",
+        "sha256": "97dae0998391eb4c1e58662d5479392a6a77f136311f3207a5e762bcebb39aff",
+        "bytes": 51200
       },
       {
-        "path": "/assets/index-C69sCLqY.css",
-        "sha256": "ac1d9e8073478c64203b1845367cf9428afeb5c4e7d73daddf2c5d0d091ba854",
-        "bytes": 239548
+        "path": "/assets/index-C-UOstMm.css",
+        "sha256": "de2843fd11809b291a5043efc1287f8251b159698419cd46b77e9e712a7a14b6",
+        "bytes": 338822
       },
       {
-        "path": "/assets/llm-BIj7844U.js",
-        "sha256": "c4fa81aacb3d1be8d81335ebb8fa0c078db48275f0a54b2501ba24f0636da4d1",
-        "bytes": 592338
+        "path": "/assets/index-EepMxJYD.js",
+        "sha256": "212dde272dbe34ca1a81290b7f92cec9cbe8c01bbe5fcff7569195cc75ecb3d6",
+        "bytes": 633650
+      },
+      {
+        "path": "/assets/jsx-runtime-BVQXJMCF.js",
+        "sha256": "00b6fc1fcc45ecde58645444c720d5009037a028477fefa071c43876ccb81331",
+        "bytes": 8911
+      },
+      {
+        "path": "/assets/llm-BItLQuSG.js",
+        "sha256": "0b33159ebc3a7f97acb4bbb54266f1f3622b4c93acb43d7226f94f00b4963b63",
+        "bytes": 592492
       },
       {
         "path": "/assets/surveySchema-dMlNZj-3.js",
@@ -85,13 +146,13 @@
       },
       {
         "path": "/index.html",
-        "sha256": "65285e24d5ddbdbab9c6066d178a68ac3ae251e9354daa14b81caf13a0ec949a",
-        "bytes": 1687
+        "sha256": "ce68510cc53dd8c45e7418a589839d800e7ce6897054a3d25b5c031884caaa59",
+        "bytes": 1748
       },
       {
         "path": "/map/校园地图-3D实景.html",
-        "sha256": "5d7eb1621bc23987835e831a0780baea2564d51d999b49a293dd849028eaeb8b",
-        "bytes": 2808231
+        "sha256": "1c8729678850f47736bb70cbb558e9a15b3cf9935c07d26184524d02e215c9a5",
+        "bytes": 1970020
       }
     ]
   }

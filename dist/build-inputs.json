@@ -1,6 +1,6 @@
 {
   "algorithm": "campus-source-v1",
-  "sourceSha256": "92f8689e56702dcd880b78e1b420d5f8107bab7b473ff3cc5dfed70e4c96fbd2",
+  "sourceSha256": "8506c53e459887a3d8bd1bba981e9ac5b5edd177649c78a88c859b87ee7d2fad",
   "files": [
     {
       "path": "index.html",
@@ -99,8 +99,8 @@
     },
     {
       "path": "map-src/web/index.html",
-      "bytes": 2808231,
-      "sha256": "5d7eb1621bc23987835e831a0780baea2564d51d999b49a293dd849028eaeb8b"
+      "bytes": 1970020,
+      "sha256": "1c8729678850f47736bb70cbb558e9a15b3cf9935c07d26184524d02e215c9a5"
     },
     {
       "path": "package-lock.json",
@@ -149,8 +149,8 @@
     },
     {
       "path": "public/art/ark/sky.webp",
-      "bytes": 282674,
-      "sha256": "7bb0d868a11b61153797024f5c60a372e4ff28c2971dcaea0877001db5d94b17"
+      "bytes": 174062,
+      "sha256": "9d2a89bcf4d9659ed25659dd92b9b9f28034811ad253d8c061242f4759a039b0"
     },
     {
       "path": "public/art/ark/upload-bg.webp",
@@ -164,8 +164,8 @@
     },
     {
       "path": "public/art/ark/zone-north.webp",
-      "bytes": 104102,
-      "sha256": "5be382bf99f5ec829804d7461a4e6d0475fa1fa8136f4715a88a1bc2c50c047b"
+      "bytes": 75546,
+      "sha256": "bddcea7a7260750f5077d132c6aaa270f1bc55e53b7ba291a944209ace112cee"
     },
     {
       "path": "public/art/ark/zone-south.webp",
@@ -179,8 +179,213 @@
     },
     {
       "path": "public/art/mascot.webp",
-      "bytes": 25632,
-      "sha256": "5eda6eedff06a8c3b94a5363970675637d89ff6d0cf9354d8a613652e6ef8d35"
+      "bytes": 11978,
+      "sha256": "975384d5a83caa6365fe32fa15620801042f0a2c674f9d45081565b66932e6b3"
+    },
+    {
+      "path": "public/art/memory/apt-1.jpg",
+      "bytes": 113694,
+      "sha256": "49a8f14d4f705b2d6010c3f0e59e8fc86a6b50c9cdda32d99a266f89d6cb3733"
+    },
+    {
+      "path": "public/art/memory/bloom.jpg",
+      "bytes": 180991,
+      "sha256": "1d3d8b45271c714e9cfdcbedddd6361a78ef3b2db5c7b76f1cddd5aaa4d85309"
+    },
+    {
+      "path": "public/art/memory/canteen.jpg",
+      "bytes": 106765,
+      "sha256": "21f8305152dda4a0593ea6a8b1c3f9ca2c49958c2e174ea24dd626c375cc5832"
+    },
+    {
+      "path": "public/art/memory/field.jpg",
+      "bytes": 29635,
+      "sha256": "c115d7e969273e3807bc9f57e43cf4fec1e0f0e1ff0521ab8b9974c719a9fb11"
+    },
+    {
+      "path": "public/art/memory/gym.jpg",
+      "bytes": 32430,
+      "sha256": "75f9826fa089fe74a5a36ec7707f854c42affdafe1864ebc99a3c218da0f85e7"
+    },
+    {
+      "path": "public/art/memory/lab-1.jpg",
+      "bytes": 32851,
+      "sha256": "5b88d2e9a7da25d7dfc2b968d8ea7ba0c5a85de81aae9cc5e26d058272bda281"
+    },
+    {
+      "path": "public/art/memory/lake.jpg",
+      "bytes": 33071,
+      "sha256": "f821bc34826c5f84bcdf9218f4c47f89fd438e06f8c2d58aaa90f154dafca2b8"
+    },
+    {
+      "path": "public/art/memory/lib.jpg",
+      "bytes": 147636,
+      "sha256": "dad1c4593bd2d89ece5c2b27aa60d45951f44626e6cf30c553ac8b142296d2ec"
+    },
+    {
+      "path": "public/art/memory/market.jpg",
+      "bytes": 31953,
+      "sha256": "ee883ed2356e6cff83fb6d9180b7acf5245fbaee5bd81dd56d0c734a33482bf4"
+    },
+    {
+      "path": "public/art/memory/teach-1.jpg",
+      "bytes": 32202,
+      "sha256": "9154f186fa02c2bda0fc502736d1fa09654b6b7a90946fcaaefb8493113eee32"
+    },
+    {
+      "path": "public/art/memory/track.jpg",
+      "bytes": 126550,
+      "sha256": "f2c99b2506f2cd11ce272719f71949171dd5fbf45d5e08ed5588d710801eb7fc"
+    },
+    {
+      "path": "public/art/pet-celadon/curious.webp",
+      "bytes": 6512,
+      "sha256": "7b180db99a71336466f133c2339a15fde0a83ad5f2a20c2cd4bd7b45d54cb4c0"
+    },
+    {
+      "path": "public/art/pet-celadon/happy-anim.webp",
+      "bytes": 13908,
+      "sha256": "2bc14b9378a9f0c2692049fd488ef7194e1e8d2f7ee22596857cc60d4325623f"
+    },
+    {
+      "path": "public/art/pet-celadon/idle-2.webp",
+      "bytes": 6706,
+      "sha256": "a4fac236a96613140b2822f1be7705c245a17d24a6b2190c7263affe6167d425"
+    },
+    {
+      "path": "public/art/pet-celadon/idle-eye-base.webp",
+      "bytes": 6720,
+      "sha256": "046bcd720ccd3eca62beb7d933145e37175b7dde41c6f392062a5f2f1aead3ea"
+    },
+    {
+      "path": "public/art/pet-celadon/idle-eye-lids.webp",
+      "bytes": 1266,
+      "sha256": "a52275caeb98c4a0f1ccd7f20ff69a23bd001f381f952b10e734c7fdbe6ff9b5"
+    },
+    {
+      "path": "public/art/pet-celadon/idle-eye-pupils.webp",
+      "bytes": 674,
+      "sha256": "ab73b4f2bd6ec6b5978e70543b7b63331d4807fd68560b071efbe321245fa5a2"
+    },
+    {
+      "path": "public/art/pet-celadon/idle-half.webp",
+      "bytes": 6776,
+      "sha256": "899c51f15d693341e5a772a0fb91fee5c3eda1443ebbb21307bb230024ae1d7f"
+    },
+    {
+      "path": "public/art/pet-celadon/lift-anim.webp",
+      "bytes": 21406,
+      "sha256": "b294263d7dc1e0d48e785136a4d688f7d64df780fac66c96c05a961bc0da9084"
+    },
+    {
+      "path": "public/art/pet-celadon/pet-anim.webp",
+      "bytes": 16108,
+      "sha256": "9b245bdaec8d1c6a191e5c9612adc6e14fb8fe2aa07824def6d0521d232c2083"
+    },
+    {
+      "path": "public/art/pet-celadon/sit-anim-eye-base.webp",
+      "bytes": 14260,
+      "sha256": "6d666152cba7ca2f5c38c1e3e72dc0ea98b97a64dd6e391fbf70d73a2d331158"
+    },
+    {
+      "path": "public/art/pet-celadon/sit-eye-lids.webp",
+      "bytes": 1282,
+      "sha256": "034c936702ae579893bd6bc8f606838dca010e2f87e589f4e9add65dd10464f2"
+    },
+    {
+      "path": "public/art/pet-celadon/sit-eye-pupils.webp",
+      "bytes": 694,
+      "sha256": "76c37438e0e7f20a5bc6896a8bcad6bb8773815a99e9a0786a9af79868848fd9"
+    },
+    {
+      "path": "public/art/pet-celadon/sleep.webp",
+      "bytes": 5786,
+      "sha256": "ed474309d9961c2d927dd0eec3ccac921641e428b725aeba49198eb3073c1f5d"
+    },
+    {
+      "path": "public/art/pet-celadon/walk-anim.webp",
+      "bytes": 17878,
+      "sha256": "0f7ae953782da1a2dc284d37ec26f1a8c3cec4621fd05f72dd6bc7aabaf4e037"
+    },
+    {
+      "path": "public/art/pet-celadon/yawn.webp",
+      "bytes": 6790,
+      "sha256": "8a03c901f5ca2c009566a49b0ad73087455ebbbbdaaadda0d2fa3bbc00ebc7b3"
+    },
+    {
+      "path": "public/art/pet-silver/curious.webp",
+      "bytes": 6788,
+      "sha256": "2486de040c3b4fb8a6f65a421688ede7a04cfb4493049d9b399bda6e6f33b876"
+    },
+    {
+      "path": "public/art/pet-silver/happy-anim.webp",
+      "bytes": 24156,
+      "sha256": "4aea01e0941b41b3a3b72c36ffd89e87d7ae67fd36420287139cc5f107bba652"
+    },
+    {
+      "path": "public/art/pet-silver/idle-2.webp",
+      "bytes": 6574,
+      "sha256": "c858b28d602b57c58c7c3ed211c5c8c658742eacf708979552d3368877e42b38"
+    },
+    {
+      "path": "public/art/pet-silver/idle-eye-base.webp",
+      "bytes": 6568,
+      "sha256": "2b52eece7eaad5f0f3e7266775de71e554bf9ec6434931ab3cc3bf185eea2c64"
+    },
+    {
+      "path": "public/art/pet-silver/idle-eye-lids.webp",
+      "bytes": 794,
+      "sha256": "5c95b0b6d1e3b495c56720b5f861f658796304edd6472410b4ffe9748c15097b"
+    },
+    {
+      "path": "public/art/pet-silver/idle-eye-pupils.webp",
+      "bytes": 524,
+      "sha256": "a3b988629b0d2637cdb66f53b0e3ae4e901ef6a371ea47dfcf38aa2718d830d5"
+    },
+    {
+      "path": "public/art/pet-silver/idle-half.webp",
+      "bytes": 6690,
+      "sha256": "b60da24d5122183551dd8e5950c8fb6ce247c3d482607ec57a749b5769c36134"
+    },
+    {
+      "path": "public/art/pet-silver/lift-anim.webp",
+      "bytes": 21382,
+      "sha256": "07f0ab3231b7ef41c5636f373026003f42a1ec6c5525669da1815621bf4db027"
+    },
+    {
+      "path": "public/art/pet-silver/pet-anim.webp",
+      "bytes": 17328,
+      "sha256": "eedc4bcf8a575d30d0db03b81edd0612577595a696cee647fb0dcaaf7257349e"
+    },
+    {
+      "path": "public/art/pet-silver/sit-anim-eye-base.webp",
+      "bytes": 18978,
+      "sha256": "048c98d2b623c0f80370da599b02114d185fe172af62f20ae0127dac31a50a64"
+    },
+    {
+      "path": "public/art/pet-silver/sit-eye-lids.webp",
+      "bytes": 802,
+      "sha256": "3bcbfeb70133a690a45de44f82aeccd7424c2647c1dbf22ab79d1e154fc5211f"
+    },
+    {
+      "path": "public/art/pet-silver/sit-eye-pupils.webp",
+      "bytes": 510,
+      "sha256": "b486d2b40302364aa41e9000ed5683d2f1d77c6f15ff457a923bdacd88b0187b"
+    },
+    {
+      "path": "public/art/pet-silver/sleep.webp",
+      "bytes": 5844,
+      "sha256": "490a47b24f6717cc983514cfced4484380035bef074638fbe66dc98593cd3653"
+    },
+    {
+      "path": "public/art/pet-silver/walk-anim.webp",
+      "bytes": 13598,
+      "sha256": "430b627acc226d6b88adf0eae1402288e241d35bf80237d1a005d883aa691535"
+    },
+    {
+      "path": "public/art/pet-silver/yawn.webp",
+      "bytes": 7104,
+      "sha256": "87031faf98462396d32363413c6f3aa83f1ce68e4fe274329d18a97a7f31323d"
     },
     {
       "path": "public/art/scene-arch.webp",
@@ -189,8 +394,8 @@
     },
     {
       "path": "public/art/scene-front.webp",
-      "bytes": 147088,
-      "sha256": "58165593cec8dafe738bdde6e708861a3d68c796535fd637b58952ad329b10fa"
+      "bytes": 142662,
+      "sha256": "77e7a279a429fd5ecd7890cafe63033e880d8b1dec0a27c8b0f38307e20c5c4d"
     },
     {
       "path": "public/art/scene-sky.webp",
@@ -254,8 +459,8 @@
     },
     {
       "path": "public/build-edition.json",
-      "bytes": 447,
-      "sha256": "50883b9dec909fda2dd2935569be7804c8a6bc35043ce6d7d103c0fbc4a0731a"
+      "bytes": 371,
+      "sha256": "71d94ffb6b0c2ac0795ba87e1dc3a99905a37ce2acfabf15d08ffa3b2ebfd04c"
     },
     {
       "path": "public/data/README.md",
@@ -369,8 +574,8 @@
     },
     {
       "path": "public/map/校园地图-3D实景.html",
-      "bytes": 2808231,
-      "sha256": "5d7eb1621bc23987835e831a0780baea2564d51d999b49a293dd849028eaeb8b"
+      "bytes": 1970020,
+      "sha256": "1c8729678850f47736bb70cbb558e9a15b3cf9935c07d26184524d02e215c9a5"
     },
     {
       "path": "scripts/_drop-low.mjs",
@@ -494,8 +699,8 @@
     },
     {
       "path": "scripts/selftest-matrix.mjs",
-      "bytes": 41109,
-      "sha256": "c587e818f16e4a8133d427cf742a1c21eba9ca5d31da72f51870a8a5465ee867"
+      "bytes": 41166,
+      "sha256": "f5838affec188768aae83628368e363a33b596426d991a8c27eee300bfcd795d"
     },
     {
       "path": "scripts/selftest-store.mjs",
@@ -509,13 +714,13 @@
     },
     {
       "path": "scripts/smoke-render.jsx",
-      "bytes": 33570,
-      "sha256": "4d200ec3a6fc2a87daf3db9b76d3e947c73f1902f76017273a5564f6188cbed5"
+      "bytes": 33724,
+      "sha256": "72506234da0821da0b4f3a22e4caff42e3895817bbf86d8b82c49ed69ff26b2c"
     },
     {
       "path": "scripts/stamp-build.mjs",
-      "bytes": 2409,
-      "sha256": "6e1fd39e2c6f4d8c080dbde3b008e534f882bf327ff66149a1c23ae5f1ca65d2"
+      "bytes": 2488,
+      "sha256": "4f1ed079f9d46e2411aad0bc6e1dacac2a50f602dfc8cada6a11a143a4a76d8b"
     },
     {
       "path": "scripts/start-local.mjs",
@@ -529,8 +734,8 @@
     },
     {
       "path": "scripts/test-ai-grounding.mjs",
-      "bytes": 7631,
-      "sha256": "e49f1e51a8acad4523486115fec76210e989aefcd5d6b09f8889656082f9acdb"
+      "bytes": 7840,
+      "sha256": "c9346bb08badbb6c80e063260c639751445f269f27b3f073690b0823d22f3f2c"
     },
     {
       "path": "scripts/test-ai-relay.mjs",
@@ -539,8 +744,8 @@
     },
     {
       "path": "scripts/test-answer-lens.mjs",
-      "bytes": 4470,
-      "sha256": "1d4af39cc3721756c4cf44fcd280f9f78260b782119a560c634ed6823be0be38"
+      "bytes": 6018,
+      "sha256": "39b00cd5dd38aae47b244db566ef675ae4652fdcb5fa23e0cf2944c007cbca19"
     },
     {
       "path": "scripts/test-baseline-retry.mjs",
@@ -589,8 +794,8 @@
     },
     {
       "path": "scripts/test-campus-release.mjs",
-      "bytes": 2603,
-      "sha256": "6b8a5f19abe5f9436162335c72198e7ecc15218285946ab5e6781ba3a66661c9"
+      "bytes": 22724,
+      "sha256": "eb311287d067fe88dfc1b11003d0166e818e9809e341ce6961d1c1438fb78999"
     },
     {
       "path": "scripts/test-campus-runtime.mjs",
@@ -609,13 +814,13 @@
     },
     {
       "path": "scripts/test-campus-web.mjs",
-      "bytes": 32543,
-      "sha256": "a10d745e4ce83a937d8ee06d56bd592bbd3210bdb1f6ba787d569c0548d1d608"
+      "bytes": 32574,
+      "sha256": "1846a28d547ef98f24fb98ebdc94c2fea55467857ed4d0a1b7ca2cab57d1412a"
     },
     {
       "path": "scripts/test-cohort-flow.mjs",
-      "bytes": 10860,
-      "sha256": "4df390e05464a5869c5109a491d0e0b348e6652eba2a7b579aa8ac0f5da61b63"
+      "bytes": 14650,
+      "sha256": "6cd73c9ba4e433b50509ef7383cb6f6eded91aa178f889437404d80df255eccd"
     },
     {
       "path": "scripts/test-companion-position.mjs",
@@ -629,8 +834,8 @@
     },
     {
       "path": "scripts/test-day-survey-bridge.mjs",
-      "bytes": 4324,
-      "sha256": "2ad41ff5a4073e85e81b5d143eef62f2daed0dff6a395fc7c0e77e230e942aec"
+      "bytes": 5446,
+      "sha256": "6441a64692c4d2412420d11328e58dd1ecbc123ca870be02dd82a8cf48fbf2aa"
     },
     {
       "path": "scripts/test-deployment.mjs",
@@ -654,8 +859,8 @@
     },
     {
       "path": "scripts/test-live-verifier.mjs",
-      "bytes": 4043,
-      "sha256": "3182841516c53f725c38e1251e5793a4b520204d2e53bd1ad57a07ca35ff15d4"
+      "bytes": 4414,
+      "sha256": "bdc7d4e9a570be2911bb09fae564932c566d9de5bccce24d2155def22063631d"
     },
     {
       "path": "scripts/test-privacy-build.mjs",
@@ -689,8 +894,8 @@
     },
     {
       "path": "scripts/test-site-navigation.mjs",
-      "bytes": 2045,
-      "sha256": "2eb6faa58651921196c34d77f77e7388eedfe91de28ed36004727cbc21dff8cf"
+      "bytes": 3274,
+      "sha256": "84e0c3494668166caefcdbda7d1b78a3e8e9a531c1d4b03345acd8b85ffd8ddb"
     },
     {
       "path": "scripts/test-static-delivery.mjs",
@@ -699,8 +904,8 @@
     },
     {
       "path": "scripts/test-statistical-validity.mjs",
-      "bytes": 10287,
-      "sha256": "d31a5ad567981cb9c37d16951599f18a101ff7de4022dcb177b27f3bef8d75ce"
+      "bytes": 12506,
+      "sha256": "5251af7ce7a31bd74b949f0f584139e1235fee840d7ba68125ac2ceb44c06390"
     },
     {
       "path": "scripts/test-story-atmosphere.mjs",
@@ -714,8 +919,8 @@
     },
     {
       "path": "scripts/test-survey-experience.mjs",
-      "bytes": 7017,
-      "sha256": "4399d4cba93344bf8b8931ee9960ca6f60faab204b503e95d9b0d3d79eeeaedb"
+      "bytes": 7429,
+      "sha256": "6f964aa614355b91f16c80383272cfd7f713dcfb44c91be90404c6032dafcba9"
     },
     {
       "path": "scripts/test-survey-report-core.mjs",
@@ -739,8 +944,8 @@
     },
     {
       "path": "scripts/verify-live.mjs",
-      "bytes": 3762,
-      "sha256": "738807b8c0fffab9953ae90d2501abdaeb8e01b777186b4984cad30582c630e0"
+      "bytes": 4264,
+      "sha256": "373854eca7bb8995c17afc0e6036f6487df74af34a9302fff128478ed35d615c"
     },
     {
       "path": "server/accounts.mjs",
@@ -794,8 +999,13 @@
     },
     {
       "path": "src/App.jsx",
-      "bytes": 25134,
-      "sha256": "956ae51175aa6981befca22b41e880118ce5ec6bcba39d157a63389ec64e7933"
+      "bytes": 25935,
+      "sha256": "de89d697788c8ccdf4acfcd2b64cf66a4c80345c3eddf237d28f6dd1eec7b0de"
+    },
+    {
+      "path": "src/answer-flow.css",
+      "bytes": 4980,
+      "sha256": "d993647cf6de36b9d0fd8fa395bc2f33b1695ec22bcae18d2d0b83860a3da4ec"
     },
     {
       "path": "src/answer-lens.css",
@@ -824,13 +1034,23 @@
     },
     {
       "path": "src/components/AnswerLens.jsx",
-      "bytes": 3009,
-      "sha256": "c313053ee48c223e4e84941e06b62cfddc61f89681a881fcb2dbb508375fb2c8"
+      "bytes": 3157,
+      "sha256": "7867a100fba4ff1052dfd7629a236b183af479869b48f4ec1a9d58af9a585e4d"
     },
     {
       "path": "src/components/ArkOption.jsx",
       "bytes": 8154,
       "sha256": "49aa36ac80a6b0232fb1f642f05cdf556efc20105d6ab89a31d2f37f37df15f8"
+    },
+    {
+      "path": "src/components/AstrolabeObservatory.jsx",
+      "bytes": 11315,
+      "sha256": "cb8abdcb7ba29a4cd1879aaa17c7d2c789b2dfdda0d95d8d9678d813a5ad777e"
+    },
+    {
+      "path": "src/components/AstrolabeStage.jsx",
+      "bytes": 6971,
+      "sha256": "599c3e426367aeef7917fe55698a01988e85424ce0d9dad8379aea4843e68828"
     },
     {
       "path": "src/components/Atmosphere.jsx",
@@ -839,13 +1059,13 @@
     },
     {
       "path": "src/components/CampusCompanion.jsx",
-      "bytes": 10338,
-      "sha256": "eb0ce7aa38b86c20577699eac0281cb9145d5eed8d894a874fd0d036014a7776"
+      "bytes": 36331,
+      "sha256": "88f44125e2dfb30473f03a0e2cb2bccad29b30386458746c30be3db0befbf2ff"
     },
     {
       "path": "src/components/CampusDay.jsx",
-      "bytes": 13492,
-      "sha256": "8d4d7ed4c4cacbeced9bbd3cf4553e48fd4c808ab3c08f8d9557bd9b746c75d1"
+      "bytes": 14169,
+      "sha256": "02d7b5d588a8bcb25417d2ff018dba7d01dfab7f7e2525699a65b3dbfb3aa7d4"
     },
     {
       "path": "src/components/CampusDayEntry.jsx",
@@ -854,8 +1074,8 @@
     },
     {
       "path": "src/components/CampusDayMap.jsx",
-      "bytes": 4076,
-      "sha256": "0081ba5c4edfc670f422b670da36c270f4405120d658a0bc959d300b9589b91d"
+      "bytes": 5726,
+      "sha256": "e863a9949aec4bc6ddd009f0ea7131bea5ccf764d274a96376394b4874c49921"
     },
     {
       "path": "src/components/CampusDayTimeline.jsx",
@@ -874,8 +1094,8 @@
     },
     {
       "path": "src/components/CampusMapArt.jsx",
-      "bytes": 16551,
-      "sha256": "1eac2ba3594445b22645cd4c8a8b79fa5932db8304b75371e683d2b15faef240"
+      "bytes": 22984,
+      "sha256": "43d7dc3211d42931f7612246c984c4be6936d509250029f5909e742426cabdb2"
     },
     {
       "path": "src/components/CampusMapViewport.jsx",
@@ -883,19 +1103,24 @@
       "sha256": "e1e9208afe0069228d9f3b845f91e30a6dab7978429c3be8a70bed4efd83ef3d"
     },
     {
+      "path": "src/components/CampusMemory.jsx",
+      "bytes": 7099,
+      "sha256": "5be09c46f710d983c91320f2e859d4da7e06cdd5ddcafce7f0d1513d26ea5198"
+    },
+    {
       "path": "src/components/CampusNote.jsx",
-      "bytes": 2150,
-      "sha256": "5509d52ed21058867de014e46142c70ccf3de782f8d8c2118555159fbec2e7ba"
+      "bytes": 17453,
+      "sha256": "5dc035d30eeabead3fa2675525fcd281c543c14d5b1f652b3aed71567283f6dd"
     },
     {
       "path": "src/components/CampusRoute.jsx",
-      "bytes": 8117,
-      "sha256": "8e25fb53f5163e62170e97b2eb3637454d4525c3f2a9a0765777456d415e0797"
+      "bytes": 8393,
+      "sha256": "785f12bd8a3ad2d1341df3c6031b67e9c46fdb034de0125fd7bebf7e8308dcab"
     },
     {
       "path": "src/components/CampusStory.jsx",
-      "bytes": 8626,
-      "sha256": "9b2f5edba86fbfa023c6c2503c31245723a8a0184b08803452a8dabbf21b7d48"
+      "bytes": 9288,
+      "sha256": "ec4bea7168cacf1f32028add63062b560c41978b3b77cb4ff0f98376c59b15e3"
     },
     {
       "path": "src/components/CampusStoryEntry.jsx",
@@ -913,6 +1138,11 @@
       "sha256": "1fddf934a185f8f32cdadf829ddf0e09396d5f6bec0c709816232b100b23b830"
     },
     {
+      "path": "src/components/ChoiceWeaveAstrolabe.jsx",
+      "bytes": 14194,
+      "sha256": "d724c6f8fbbb4735460156386c440150f97ae749dc35832edcebd31df5ae9497"
+    },
+    {
       "path": "src/components/CircleAnswers.jsx",
       "bytes": 264,
       "sha256": "7e1ef87e8abe2e4d61723cfc6613bbb38fc208e9e8629c52dc86c0268eef8217"
@@ -924,13 +1154,13 @@
     },
     {
       "path": "src/components/CircleSubmission.jsx",
-      "bytes": 5558,
-      "sha256": "4ba67eb71a8ca0af4cb2b6ff3e1c86954980f1dc2c83abb0c451c10cde7bd1b4"
+      "bytes": 5814,
+      "sha256": "c913814b6d7a83e7d34558ac6117e4aa8ce72e1c64c1f806a7d76d68238b3557"
     },
     {
       "path": "src/components/CircleWorkspace.jsx",
-      "bytes": 32468,
-      "sha256": "9027b228b85aeb3c32e2c3f74cb05d201e8f9724da02f94a8007d6583421945b"
+      "bytes": 32043,
+      "sha256": "bce17f2be2e411ef8bb722bec639de9fe4ef8b52416ebf1f5f6ce19f115ac385"
     },
     {
       "path": "src/components/CohortAi.jsx",
@@ -939,13 +1169,13 @@
     },
     {
       "path": "src/components/CohortPage.jsx",
-      "bytes": 20101,
-      "sha256": "f7d6cce739c8c91a500c437cb70d3ea322935451bf597aaf965ec7f2ed68c1a6"
+      "bytes": 20847,
+      "sha256": "3014b27ff0ae0d7cf586e0f61e4fcafb5ccb2271bfb45126cacd32458891c9ff"
     },
     {
       "path": "src/components/DaySurveyConnection.jsx",
-      "bytes": 1655,
-      "sha256": "d06d09065d5d7fa70634e5b02a52c0f7160036886ab91b059ca6f29a14133719"
+      "bytes": 2690,
+      "sha256": "8cf674014266086134172953bfce13c6b9a649acaab528782252974466cc16cf"
     },
     {
       "path": "src/components/DeploymentHelp.jsx",
@@ -954,18 +1184,18 @@
     },
     {
       "path": "src/components/EntryDock.jsx",
-      "bytes": 6152,
-      "sha256": "8780116ad050d64627af001d9fd98275b8fc6fc781ab3821c3765eb93cbd26c5"
+      "bytes": 6147,
+      "sha256": "cda490ecfeedc912c83a55d8f1bc2956a8badd7d4dbadc21cc68496d464106c1"
     },
     {
       "path": "src/components/ExperienceSettings.jsx",
-      "bytes": 8878,
-      "sha256": "a6232d1e964a0d2b059142337e933eafd36db0b4559ce672ae88b1cff54b3111"
+      "bytes": 9069,
+      "sha256": "d8059353f8ee695a044c07896e40c22c607ac276dea8f57b4b1f822587ffaa35"
     },
     {
       "path": "src/components/FactsCard.jsx",
-      "bytes": 2235,
-      "sha256": "8d7a5de67259fbb878b8c78a7e8d89efbdcd3eb3c32bf9dcb075e9f8de07d99a"
+      "bytes": 1412,
+      "sha256": "9bb615dd691f7ba3a14ec75be74e8e5a402c04c83dc289ba4957faed7eaa5d7b"
     },
     {
       "path": "src/components/GeometricBackdrop.jsx",
@@ -984,8 +1214,8 @@
     },
     {
       "path": "src/components/HomeShowcase.jsx",
-      "bytes": 6796,
-      "sha256": "afc32b21002da8fd0f6cc22d43a9c3bd55710958f1490d99efee6f9fdab696af"
+      "bytes": 6761,
+      "sha256": "8f6466adc95f412359300e01e019927c516764f712c3d3b10b2cb39b0ee51844"
     },
     {
       "path": "src/components/HubHud.jsx",
@@ -1004,8 +1234,8 @@
     },
     {
       "path": "src/components/LandingContent.jsx",
-      "bytes": 9060,
-      "sha256": "d611c136ae76152ac557bc2aeaf577ee6cfe0843d818c3ec0421706971b56062"
+      "bytes": 12427,
+      "sha256": "a4ca6404b66661828c941369cb3404a72bef647e3926ffe865ae17dba65e6803"
     },
     {
       "path": "src/components/Mascot.jsx",
@@ -1049,18 +1279,18 @@
     },
     {
       "path": "src/components/RadarChart.jsx",
-      "bytes": 4332,
-      "sha256": "97e76eeaeb5d4f6b4c1b3a7a22420e8fc04bd0d993f9ccb3af9693ad7646a54e"
+      "bytes": 4234,
+      "sha256": "0e832da70900de2d28619518e036174557fd3a3d7212a73e33e03d8578e29fc1"
     },
     {
       "path": "src/components/ReportCircleSubmission.jsx",
-      "bytes": 4868,
-      "sha256": "98c49fa614b0c7f0a4244011e85907c27a746cac668d1379c0c4c0147ee9568d"
+      "bytes": 5326,
+      "sha256": "facb4e2afd6e1e434f5de1b48a5cf086a965c668c12dd18d7407e1d9f4498e6f"
     },
     {
       "path": "src/components/ReportView.jsx",
-      "bytes": 34038,
-      "sha256": "0ed5b3f796621b3f58627827cdae630fdd5eccfd9175c6375be335b57b7f2d14"
+      "bytes": 37332,
+      "sha256": "3f8aeae20cd365e09f0fed829418a9e115616375fd7a44033fa4fc77063ed2e4"
     },
     {
       "path": "src/components/SceneOrnaments.jsx",
@@ -1084,8 +1314,8 @@
     },
     {
       "path": "src/components/SurveyForm.jsx",
-      "bytes": 13766,
-      "sha256": "77008ff8f9259b0c5b2e65ab4bf22d6d9109e196572b093acd0520b14d30b353"
+      "bytes": 16058,
+      "sha256": "0e99042428fdae710e3e0e3d036e32213080b3e69a3f0ee73dd535d6427c16dd"
     },
     {
       "path": "src/components/TermHead.jsx",
@@ -1108,9 +1338,24 @@
       "sha256": "e4b480ff56f9d6b829fd871165d577e746be1f5070aa5b96c5b8078cf5157ed8"
     },
     {
+      "path": "src/components/WorkflowPipeline.jsx",
+      "bytes": 4502,
+      "sha256": "d031df83a2baaa0ff6e2cbb7146de0fade3455eab2702f7a54c3ca58e49aacc0"
+    },
+    {
+      "path": "src/components/astrolabe-view.css",
+      "bytes": 3357,
+      "sha256": "dfc69b192479ffff0fec861dff4142acce46f0f3cda8e1af19b896745a30de8c"
+    },
+    {
       "path": "src/components/campus-day.css",
       "bytes": 16879,
       "sha256": "f08f133eaf12be6e28615e6705f6ff96589fbff7e6c79dd25bd613ea2d1612a8"
+    },
+    {
+      "path": "src/components/campus-memory.css",
+      "bytes": 6239,
+      "sha256": "2b2c8c84331a677eb0565dba035720e03fcadfbc79fe68b8f7e055282d5006c1"
     },
     {
       "path": "src/components/campus-story.css",
@@ -1119,8 +1364,8 @@
     },
     {
       "path": "src/components/circle-guidance.css",
-      "bytes": 9001,
-      "sha256": "55678e39d40e5ec50682c8d38ba89dd1479a276e08bd2b34cc63b1904c27c6f7"
+      "bytes": 10231,
+      "sha256": "1090287c792054b833af25f79616c6e1ee6641524d2fcd1e146dc0043c8bf01b"
     },
     {
       "path": "src/components/circles.css",
@@ -1136,6 +1381,11 @@
       "path": "src/components/participation.css",
       "bytes": 8989,
       "sha256": "9330334fd1396ea6697839fdba7c5368e83959ed9e06bdece53f9e64fc412cee"
+    },
+    {
+      "path": "src/components/route-review.css",
+      "bytes": 542,
+      "sha256": "d29b6ae0beb1d7867f5ab1448732d62d710f4fb67f5fb796001b12c0f252fe09"
     },
     {
       "path": "src/components/story-atmosphere.css",
@@ -1188,6 +1438,11 @@
       "sha256": "e7e70bd53776520a2a01d4927f1f2d11ea25ccc087eec91fe788e5e0281cc5f1"
     },
     {
+      "path": "src/haloflux-overhaul.css",
+      "bytes": 108412,
+      "sha256": "1c279ae55bf778d430543df21286eb9e001133e375cfae43e747baf19674694e"
+    },
+    {
       "path": "src/index.css",
       "bytes": 72242,
       "sha256": "fcc243c39d89aa64a66caf98e90b9cec8230f42138defae9e788b0a670862874"
@@ -1224,13 +1479,18 @@
     },
     {
       "path": "src/lib/answerDistribution.js",
-      "bytes": 1407,
-      "sha256": "204eae0744ef412208e8e0713b8a30e4042cb0680fe52d4d58896832368117ec"
+      "bytes": 1579,
+      "sha256": "1db8966884814767628f65ddfba15d8403063a1637fe33f9a9802de06f2bf46c"
     },
     {
       "path": "src/lib/buildSummary.js",
-      "bytes": 11416,
-      "sha256": "05982871ac0cbd278cd6c4740e57634f17e60e0f62eff2cc31dd49d13a884e2f"
+      "bytes": 11486,
+      "sha256": "ea502837d353035f44c5d13e417873529839169d8bd1a874825e5b33c18b43c9"
+    },
+    {
+      "path": "src/lib/campusAstrolabeEngine.js",
+      "bytes": 98239,
+      "sha256": "f501d1ada5e571bf21254ebb663c3b5a49d644efdf6a86ef5958fc0a5962dde1"
     },
     {
       "path": "src/lib/campusDay.js",
@@ -1243,9 +1503,14 @@
       "sha256": "e7a821fdba805683a4996129485f091c26cb8931494b68bb84e7a9513b8d56bd"
     },
     {
+      "path": "src/lib/campusMemory.js",
+      "bytes": 1392,
+      "sha256": "c6c23d167ac44ef081ad061cb18deddd885090ee2cd73d5acedf8bf1442c6235"
+    },
+    {
       "path": "src/lib/campusMoments.js",
-      "bytes": 6784,
-      "sha256": "0db33ab9546a774082bdfcc24b31550a8b1a15d1b39711561ee8f033fa24267c"
+      "bytes": 10027,
+      "sha256": "e4c67cda38f77d4af11be2ba8b42fc98ff104d38dc384a8133bc6ed207151d6c"
     },
     {
       "path": "src/lib/campusPaths.js",
@@ -1253,14 +1518,29 @@
       "sha256": "fb6e78531249a73a958a6aeadfc5902e1e3bf3917ae734c1fd92c6deb93c7f43"
     },
     {
+      "path": "src/lib/campusPost.js",
+      "bytes": 9928,
+      "sha256": "c79a737d405f347561c837046b0a76b1ae56f7d0b44f3cb56c3ef0a6ebde07f7"
+    },
+    {
       "path": "src/lib/campusStory.js",
       "bytes": 13836,
       "sha256": "664fc1b26e815a64bdeee47fc78e24c4abb12cb4f3fdec8c496cb6d0a470d42f"
     },
     {
+      "path": "src/lib/campusVisits.js",
+      "bytes": 3303,
+      "sha256": "4e8f286f6b93b41d6407267e36ef6834b51fe4d2bd87203c297c745486bf33e7"
+    },
+    {
       "path": "src/lib/chartLabels.js",
       "bytes": 845,
       "sha256": "2aec0fcc2b57468425192e1102b4433165a809f2005c72ef62e18b80e1615d81"
+    },
+    {
+      "path": "src/lib/choicePetals.js",
+      "bytes": 2088,
+      "sha256": "aa2e31c01768154d0473709c2bd3226814953d864e1c368ba8fcbe601d90f258"
     },
     {
       "path": "src/lib/circleExport.js",
@@ -1284,8 +1564,8 @@
     },
     {
       "path": "src/lib/daySurveyBridge.js",
-      "bytes": 4118,
-      "sha256": "88562fdcca41c5c5472f35bd14f367aa57f2fb5d72c35a0efec722961e38df03"
+      "bytes": 4808,
+      "sha256": "d806541d3098c4f773873259adb8b2199fcf60b3f90db2ba1659484312542270"
     },
     {
       "path": "src/lib/decodeCsv.js",
@@ -1294,18 +1574,18 @@
     },
     {
       "path": "src/lib/egg.js",
-      "bytes": 3966,
-      "sha256": "494b899d9792360529c455cfda9424e5ae0dd70a671201a3dee75d180c256e32"
+      "bytes": 3950,
+      "sha256": "8625d42af8b20dd126eb12df98218f4b4d2e2ecc499a9eef166c71f302a1621b"
     },
     {
       "path": "src/lib/exportProfile.js",
-      "bytes": 6509,
-      "sha256": "ad1e74109e3cd5164088295e91d97dcbba46ddd9d76f88391cf598f331794bef"
+      "bytes": 6748,
+      "sha256": "2f9125a9ee2481bb3b7c0f23c68e5ed81a9d971b928c72002def2a5f55c2d9fb"
     },
     {
       "path": "src/lib/fallback.js",
-      "bytes": 3592,
-      "sha256": "97f16b24f56845d7a1495015d71a3c3cddd7635412568258764622228035203a"
+      "bytes": 3618,
+      "sha256": "3ef39a3f3217b53e6a6e1cc0a7bae6feadb79fa3270712e127cefbaf06dd58a7"
     },
     {
       "path": "src/lib/gettingStarted.js",
@@ -1354,8 +1634,8 @@
     },
     {
       "path": "src/lib/matrix.js",
-      "bytes": 5579,
-      "sha256": "db0d8bbf4282bbeb1c353794fa17a4a36192c0e3c29dd37bf4ef43ac5b633da6"
+      "bytes": 5428,
+      "sha256": "21d96240370ec932791d755b491446dcfab560fb8266453dff73aba81baa8c75"
     },
     {
       "path": "src/lib/nextStep.js",
@@ -1364,8 +1644,8 @@
     },
     {
       "path": "src/lib/parseCsv.js",
-      "bytes": 3286,
-      "sha256": "4567936084718e8aaa3a2c51179c249c5f1f8e641db3d0cc3d7354960f305dd0"
+      "bytes": 3997,
+      "sha256": "58959ef83c7c20ca6515dc026aec5345146ba51e0810c27008f0f11189068783"
     },
     {
       "path": "src/lib/previewProfiles.js",
@@ -1384,13 +1664,13 @@
     },
     {
       "path": "src/lib/reportCard.js",
-      "bytes": 5190,
-      "sha256": "35288d2734990985ef651e59f11f4d9cf879658287e6d285552ecc606caf5162"
+      "bytes": 7160,
+      "sha256": "af9d5cd5f38905e36b3c831d9df37495cff0227a16677888581c28d064681bf2"
     },
     {
       "path": "src/lib/results.js",
-      "bytes": 14982,
-      "sha256": "6003a077003197ff2e6104ca4d021773ce5a6737f0b2aa97bf8ab61f8a7a7540"
+      "bytes": 15651,
+      "sha256": "07a7af6566b794fa263709194155e1cde949930f2a70ba948fe0be84e5cb41f1"
     },
     {
       "path": "src/lib/scenePointer.js",
@@ -1399,8 +1679,8 @@
     },
     {
       "path": "src/lib/siteNavigation.js",
-      "bytes": 1439,
-      "sha256": "5ab08c654dd3f12d97744f6a6ef34067deb917022dee9e386dea0950c8639ac5"
+      "bytes": 2705,
+      "sha256": "b2b154733aaa8ae26e9848d503144b5df6753a27b179af551e5ef1b2631b0de5"
     },
     {
       "path": "src/lib/sse.js",
@@ -1429,8 +1709,8 @@
     },
     {
       "path": "src/lib/surveyDraft.js",
-      "bytes": 3685,
-      "sha256": "52cced2f82424ffd54c1e4f73c9111fc5ccd41863554b9ff0d17a9ee7091d82e"
+      "bytes": 4346,
+      "sha256": "ee27c2c36cfebfa6958c815f90ce3ca99bfabee55ad127fdab9f2c44ef3db757"
     },
     {
       "path": "src/lib/surveyJourney.js",
@@ -1479,13 +1759,13 @@
     },
     {
       "path": "src/lib/validateSummary.js",
-      "bytes": 7161,
-      "sha256": "3feeb12a3da1d5f8a5ec1a56b1236fcc4f8f90b55d9f3ab3dbf7acf433a16738"
+      "bytes": 6998,
+      "sha256": "9d809b4c5a21fd4a6e3078b09b521f683f72d527ea2b058d92e4f59cb3cc5a9a"
     },
     {
       "path": "src/main.jsx",
-      "bytes": 599,
-      "sha256": "bdf0d1a8a92ff426d334d7187f0cd9cb47e05c7f58bf91c37f47a8e3ab006db1"
+      "bytes": 659,
+      "sha256": "adebc6c873a5eca4b80d9605ca8cc9d609b7d4eff65ff770cc8c5ff309180bef"
     },
     {
       "path": "src/novice-experience.css",
@@ -1529,13 +1809,13 @@
     },
     {
       "path": "src/scenes/IntroScene.jsx",
-      "bytes": 7242,
-      "sha256": "52a6b3d0b0112d29942c7e822a7a8d0e277cc724181d9f0a2982a90f08587c90"
+      "bytes": 16206,
+      "sha256": "9e70e2d4a990e40efa362e32f5cc12fbb4ec12208e97217732896500569e4737"
     },
     {
       "path": "src/scenes/MapScene.jsx",
-      "bytes": 21466,
-      "sha256": "a977793c799d4f60eddd4ce4e577cef38aad5808db72f7b5d62d7d7a942c8f37"
+      "bytes": 21496,
+      "sha256": "bdfafd3fcfca7bb14e2442196f28ae70af5a39d45d12e8901a69981fed4d3544"
     },
     {
       "path": "src/store/useGameStore.js",
